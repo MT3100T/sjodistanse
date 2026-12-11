@@ -7,7 +7,7 @@ Alvim kai;Kai · Sarpsborg;Kartverket;59,26811;11,0809;Mangler kontrollert forbi
 Amerikakaia;Kai · Sarpsborg;Kartverket;59,26741;11,06313;Mangler kontrollert forbindelse;
 Anda ferjekai;Ferjekai · Gloppen;Kartverket;61,84644;6,08195;Koblet til hovedled;28,1
 Andenes havn;Havn · Andøy;Kartverket;69,3254;16,12641;Mangler kontrollert forbindelse;
-Andenes Havneterminal;Andenes · Andøy;Kystverket;69,325833;16,134833;Mangler kontrollert forbindelse;
+Andenes Havneterminal;Andenes · Andøy;Kystverket;69,325833;16,134833;Koblet til hovedled;3,0
 Ankerløkken havneanlegg;Førde · Sunnfjord;Kystverket;61,460583;5,833917;Koblet til hovedled;27,4
 Apalnes brygge;Brygge · Nome;Kartverket;59,30831;9,17665;Mangler kontrollert forbindelse;
 Arnvikneset havneanlegg;Arnvikneset · Tingvoll;Kystverket;63,009667;7,9725;Koblet til hovedled;16,0
@@ -18,13 +18,13 @@ Bakken kai;Kai · Sandnes;Kartverket;59,01325;6,29061;Koblet til hovedled;21,2
 Ballastbrygga;Brygge · Lindesnes;Kartverket;58,02358;7,45606;Mangler kontrollert forbindelse;
 Ballstad hamn;Havn · Vestvågøy;Kartverket;68,07401;13,53247;Mangler kontrollert forbindelse;
 Bandaksli brygge;Brygge · Tokke;Kartverket;59,40822;8,18855;Mangler kontrollert forbindelse;
-Bankbrygga;Brygge · Flekkefjord;Kartverket;58,29473;6,66151;Mangler kontrollert forbindelse;
+Bankbrygga;Brygge · Flekkefjord;Kartverket;58,29473;6,66151;Koblet til hovedled;0,6
 Bankbrygga;Brygge · Fredrikstad;Kartverket;59,20979;10,93904;Mangler kontrollert forbindelse;
 Bellvika ferjekai;Ferjekai · Tromsø;Kartverket;69,7865;18,76284;Koblet til hovedled;27,8
 Berg Industrikai;Skaland · Senja;Kystverket;69,441;17,328;Koblet til hovedled;26,2
 Bergneset havn;Bergeneset · Balsfjord;Kystverket;69,238108;19,360838;Koblet til hovedled;26,8
 Bergsto brygge;Brygge · Kviteseid;Kartverket;59,29744;8,73479;Mangler kontrollert forbindelse;
-Biomar Myre;Myre-Øksnes · Øksnes;Kystverket;68,913;15,064167;Mangler kontrollert forbindelse;
+Biomar Myre;Myre-Øksnes · Øksnes;Kystverket;68,913;15,064167;Koblet til hovedled;15,4
 Bispekaia;Kai · Oslo;Kartverket;59,90618;10,75766;Mangler kontrollert forbindelse;
 Bjørnstadbrygga;Brygge · Halden;Kartverket;59,12813;11,46491;Mangler kontrollert forbindelse;
 Blekkan;Kai · Surnadal;Kartverket;62,97019;8,51599;Koblet til hovedled;27,7
@@ -61,7 +61,7 @@ Bysheim kai;Kai · Osterøy;Kartverket;60,55094;5,45878;Koblet til hovedled;14,7
 Bysætervika brygge;Brygge · Ringsaker;Kartverket;60,82748;10,92892;Mangler kontrollert forbindelse;
 Båthamna;Småbåthavn · Frøya;Kartverket;63,76995;8,85351;Koblet til hovedled;17,0
 Båthavna;Havn · Fredrikstad;Kartverket;59,20993;10,91248;Mangler kontrollert forbindelse;
-Båthavna;Småbåthavn · Fredrikstad;Kartverket;59,24635;11,01283;Mangler kontrollert forbindelse;
+Båthavna;Småbåthavn · Fredrikstad;Kartverket;59,24635;11,01283;Koblet til hovedled;2,7
 Båtstøyten;Småbåthavn · Arendal;Kartverket;58,53181;8,80538;Mangler kontrollert forbindelse;
 Bøensbrygge;Brygge · Kristiansand;Kartverket;58,21134;8,10203;Mangler kontrollert forbindelse;
 Christiansholm småbåthavn;Småbåthavn · Kristiansand;Kartverket;58,1454;8,00514;Mangler kontrollert forbindelse;
@@ -73,8 +73,8 @@ Dampkaia;Kai · Smøla;Kartverket;63,52023;7,95364;Mangler kontrollert forbindel
 Dampskipsbrygga;Kai · Fredrikstad;Kartverket;59,21077;10,9377;Mangler kontrollert forbindelse;
 Dampskipskaia;Vardø;Kystverket;70,37446;31,10405;Mangler kontrollert forbindelse;
 DC Eikefet Aggregates AS;Eikefet · Alver;Kystverket;60,700634;5,554365;Koblet til hovedled;23,5
-Denofa AS;Brygge · Fredrikstad;Kartverket;59,1948;10,95189;Mangler kontrollert forbindelse;
-Denofabrygga;Kai · Fredrikstad;Kartverket;59,19431;10,94965;Mangler kontrollert forbindelse;
+Denofa AS;Brygge · Fredrikstad;Kartverket;59,1948;10,95189;Koblet til hovedled;0,2
+Denofabrygga;Kai · Fredrikstad;Kartverket;59,19431;10,94965;Koblet til hovedled;0,2
 Djupvik Industrikai;Djupvik · Gáivuotna Kåfjord;Kystverket;69,74942;20,48462;Koblet til hovedled;15,9
 Drag ferjekai;Ferjekai · Hábmer - Hamarøy;Kartverket;68,04796;16,07986;Koblet til hovedled;18,9
 Drag Industrikai;Drag · Hamarøy;Kystverket;68,047333;16,077167;Koblet til hovedled;18,9
@@ -87,7 +87,7 @@ Eikelandstøa;Brygge · Flekkefjord;Kartverket;58,37889;6,80836;Mangler kontroll
 Eikstø;Småbåthavn · Risør;Kartverket;58,69553;9,08218;Mangler kontrollert forbindelse;
 Ekornes Sykkylven havneanlegg;Ikornnes · Sykkylven;Kystverket;62,386348;6,558316;Koblet til hovedled;13,9
 Ekspedisjonskaia;Kai · Namsos - Nåavmesjenjaelmie;Kartverket;64,46401;11,49265;Koblet til hovedled;24,2
-Elkem Salten;Salten · Sørfold;Kystverket;67,365333;15,586;Mangler kontrollert forbindelse;
+Elkem Salten;Salten · Sørfold;Kystverket;67,365333;15,586;Koblet til hovedled;37,7
 Engebø Rutile and Garnet havneanlegg;Førde · Sunnfjord;Kystverket;61,487925;5,442948;Koblet til hovedled;13,9
 Engelsviken brygge;Brygge · Fredrikstad;Kartverket;59,24998;10,73625;Mangler kontrollert forbindelse;
 Engerbrygga;Brygge · Søndre Land;Kartverket;60,58342;10,33434;Mangler kontrollert forbindelse;
@@ -102,7 +102,7 @@ Fergeleie;Ferjekai · Lebesby;Kartverket;70,91361;27,39412;Koblet til hovedled;1
 Fergestaden;Brygge · Gjerstad;Kartverket;58,83044;9,09995;Mangler kontrollert forbindelse;
 Ferjekai;Kai · Osterøy;Kartverket;60,45114;5,49754;Koblet til hovedled;17,0
 Ferjekai;Kai · Vaksdal;Kartverket;60,66339;5,74658;Koblet til hovedled;29,6
-Ferjestedet;Brygge · Fredrikstad;Kartverket;59,20606;10,95139;Mangler kontrollert forbindelse;
+Ferjestedet;Brygge · Fredrikstad;Kartverket;59,20606;10,95139;Koblet til hovedled;0,2
 Festningskaien;Kai · Bergen;Kartverket;60,39908;5,31737;Mangler kontrollert forbindelse;
 Finneidkaia;Kai · Fauske - Fuossko;Kartverket;67,24988;15,42328;Koblet til hovedled;34,1
 Fiskebrygga;Brygge · Lindesnes;Kartverket;58,02772;7,45707;Mangler kontrollert forbindelse;
@@ -118,7 +118,7 @@ Flatval uthavn;Havn · Frøya;Kartverket;63,68698;8,76318;Koblet til hovedled;16
 Flesnes ferjekai;Ferjekai · Kvæfjord;Kartverket;68,67354;15,91509;Koblet til hovedled;18,6
 Flåm Cruisehamn;Flåm · Aurland;Kystverket;60,864127;7,119501;Koblet til hovedled;16,5
 Flåm ferjekai;Ferjekai · Aurland;Kartverket;60,86274;7,1142;Koblet til hovedled;16,7
-Flørli ferjekai;Kai · Sandnes;Kartverket;59,01529;6,43145;Mangler kontrollert forbindelse;
+Flørli ferjekai;Kai · Sandnes;Kartverket;59,01529;6,43145;Koblet til hovedled;25,3
 Fornes havneanlegg;Jøvik · Tromsø;Kystverket;69,597712;19,895104;Koblet til hovedled;16,8
 Forsa fergested;Ferjekai · Narvik;Kartverket;68,27681;16,6235;Mangler kontrollert forbindelse;
 Forsvarets kai, Bergneset;Bergeneset · Balsfjord;Kystverket;69,23769;19,354575;Koblet til hovedled;27,0
@@ -128,14 +128,14 @@ FramTre Logistikk Eidsnes;Eidsnes · Alver;Kystverket;60,596389;5,434167;Koblet 
 Frieleneskaien;Kai · Bergen;Kartverket;60,38496;5,31527;Mangler kontrollert forbindelse;
 Fønixbrygga;Brygge · Fredrikstad;Kartverket;59,20535;10,94186;Mangler kontrollert forbindelse;
 Førde Bitumen Depot;Førde · Sunnfjord;Kystverket;61,462178;5,811068;Koblet til hovedled;26,9
-Galtneset havneanlegg;Træna;Kystverket;66,502333;12,102333;Mangler kontrollert forbindelse;
+Galtneset havneanlegg;Træna;Kystverket;66,502333;12,102333;Koblet til hovedled;24,5
 Gamle brygge;Brygge · Midt-Telemark;Kartverket;59,33525;9,22415;Mangler kontrollert forbindelse;
 Gamlebrygga;Brygge · Tinn;Kartverket;59,83768;9,00696;Mangler kontrollert forbindelse;
 Gammelvær;Havn · Hasvik;Kartverket;70,58987;22,28395;Koblet til hovedled;17,1
 Gangstø;Brygge · Alver;Kartverket;60,60594;5,43268;Koblet til hovedled;15,5
 Gangstø;Brygge · Alver;Kartverket;60,6631;5,36599;Koblet til hovedled;15,0
 Gardsøya Havn Vega;Igerøy · Vega;Kystverket;65,713052;11,920617;Mangler kontrollert forbindelse;
-Garnes småbåthamn;Småbåthavn · Ulstein;Kartverket;62,28287;5,83577;Mangler kontrollert forbindelse;
+Garnes småbåthamn;Småbåthavn · Ulstein;Kartverket;62,28287;5,83577;Koblet til hovedled;6,8
 Gazzanjárga;Småbåthavn · Unjárga - Nesseby;Kartverket;70,1455;28,88128;Mangler kontrollert forbindelse;
 Geilevika;Havn · Giske;Kartverket;62,467;6,01855;Mangler kontrollert forbindelse;
 Geiranger Cruiseterminal;Geiranger · Stranda;Kystverket;62,1025;7,204;Koblet til hovedled;52,1
@@ -177,20 +177,20 @@ Hamnbukt havneanlegg;Hamnbukt - Porsanger · Porsanger Porsángu Porsanki;Kystve
 Hamnbukt Tankanlegg;Hamnbukt - Porsanger · Porsanger Porsángu Porsanki;Kystverket;70,089533;25,077566;Mangler kontrollert forbindelse;
 Hamnnes ferjekai;Ferjekai · Nordreisa - Ráisa - Raisi;Kartverket;69,79072;20,59081;Koblet til hovedled;16,8
 Hamrebrygga;Brygge · Kristiansand;Kartverket;58,19618;8,08427;Mangler kontrollert forbindelse;
-Handnesøya ferjekai;Ferjekai · Nesna;Kartverket;66,22961;12,92028;Mangler kontrollert forbindelse;
+Handnesøya ferjekai;Ferjekai · Nesna;Kartverket;66,22961;12,92028;Koblet til hovedled;0,3
 Hannestad båthavn;Havn · Sarpsborg;Kartverket;59,26738;11,05856;Mangler kontrollert forbindelse;
 Harald J. Hansens brygge;Brygge · Skien;Kartverket;59,20613;9,61035;Mangler kontrollert forbindelse;
 Hasseløy småbåthavn;Småbåthavn · Haugesund;Kartverket;59,41771;5,25805;Mangler kontrollert forbindelse;
-Hatvik ferjekai;Ferjekai · Bjørnafjorden;Kartverket;60,20845;5,53705;Mangler kontrollert forbindelse;
+Hatvik ferjekai;Ferjekai · Bjørnafjorden;Kartverket;60,20845;5,53705;Koblet til hovedled;11,2
 Havnebassenget;Havn · Lebesby;Kartverket;70,57004;27,00132;Koblet til hovedled;33,0
-Heidalsbrygga;Brygge · Frogn;Kartverket;59,64854;10,63365;Mangler kontrollert forbindelse;
+Heidalsbrygga;Brygge · Frogn;Kartverket;59,64854;10,63365;Koblet til hovedled;0,3
 Heidelberg Materials Jøsenfjorden havneanlegg;Hjelmeland;Kystverket;59,321278;6,446389;Koblet til hovedled;20,1
 Heidelberg Materials Kjøpsvik Sementfabrikk;Kjøpsvik · Narvik;Kystverket;68,093667;16,376167;Koblet til hovedled;17,1
 Heidelberg Materials Årdal;Årdal - Hjelmeland · Hjelmeland;Kystverket;59,146667;6,166667;Koblet til hovedled;16,0
 Helland ekspedisjon;Kai · Hábmer - Hamarøy;Kartverket;68,01704;16,16852;Koblet til hovedled;20,9
 Helland ekspedisjon;Kai · Hábmer - Hamarøy;Kartverket;68,01704;16,16852;Koblet til hovedled;20,9
 Hellesylt Cruisekai;Hellesylt · Stranda;Kystverket;62,086024;6,875408;Koblet til hovedled;46,2
-Hellesylt ferjekai;Ferjekai · Stranda;Kartverket;62,08751;6,87083;Mangler kontrollert forbindelse;
+Hellesylt ferjekai;Ferjekai · Stranda;Kartverket;62,08751;6,87083;Koblet til hovedled;46,3
 Helstadsjyen;Brygge · Bindal;Kartverket;65,1179;12,49426;Koblet til hovedled;22,0
 Hennset ferjekai;Ferjekai · Heim;Kartverket;63,13668;8,4366;Koblet til hovedled;14,8
 Herlandshamnen;Havn · Askvoll;Kartverket;61,35496;4,89154;Mangler kontrollert forbindelse;
@@ -202,14 +202,14 @@ Holbergskaien;Kai · Bergen;Kartverket;60,39692;5,31746;Mangler kontrollert forb
 Holm brygge;Brygge · Fredrikstad;Kartverket;59,18706;11,07968;Mangler kontrollert forbindelse;
 Holmegilbrygga;Brygge · Aremark;Kartverket;59,14873;11,72274;Mangler kontrollert forbindelse;
 Holmen brygge;Brygge · Søndre Land;Kartverket;60,6676;10,35722;Mangler kontrollert forbindelse;
-Holmfjæra;Brygge · Kristiansund;Kartverket;63,12068;7,72883;Mangler kontrollert forbindelse;
+Holmfjæra;Brygge · Kristiansund;Kartverket;63,12068;7,72883;Koblet til hovedled;1,2
 Holte brygge;Brygge · Midt-Telemark;Kartverket;59,33724;9,22367;Mangler kontrollert forbindelse;
 Honnørbrygga;Brygge · Drammen;Kartverket;59,74247;10,20468;Mangler kontrollert forbindelse;
 Honnørbrygga;Brygge · Trondheim;Kartverket;63,43469;10,40604;Mangler kontrollert forbindelse;
 Hopen Fisk AS;Hopen · Vågan;Kystverket;68,193667;14,346167;Mangler kontrollert forbindelse;
 Horgevikbrygga;Brygge · Nissedal;Kartverket;59,24808;8,45336;Mangler kontrollert forbindelse;
 Horn ferjekai;Ferjekai · Gran;Kartverket;60,52267;10,34127;Mangler kontrollert forbindelse;
-Horten ferjekai;Ferjekai · Horten;Kartverket;59,41179;10,48891;Mangler kontrollert forbindelse;
+Horten ferjekai;Ferjekai · Horten;Kartverket;59,41179;10,48891;Koblet til hovedled;2,0
 Hotellkaia;Kai · Flekkefjord;Kartverket;58,29611;6,66374;Mangler kontrollert forbindelse;
 Hovin brygge;Brygge · Tinn;Kartverket;59,83765;9,00458;Mangler kontrollert forbindelse;
 Hovinsholm brygge;Brygge · Ringsaker;Kartverket;60,71762;11,01773;Mangler kontrollert forbindelse;
@@ -223,12 +223,12 @@ Indrehamna;Havn · Tromsø;Kartverket;69,65091;18,96458;Mangler kontrollert forb
 Industriship;Kai · Sarpsborg;Kartverket;59,26669;11,05552;Mangler kontrollert forbindelse;
 Isane ferjekai;Ferjekai · Bremanger;Kartverket;61,88113;5,71519;Koblet til hovedled;16,7
 Jaktstøa;Brygge · Lyngdal;Kartverket;58,10177;7,15826;Mangler kontrollert forbindelse;
-Janesvågen;Havn · Træna;Kartverket;66,50187;12,09999;Mangler kontrollert forbindelse;
+Janesvågen;Havn · Træna;Kartverket;66,50187;12,09999;Koblet til hovedled;24,5
 Jarbryggja;Kai · Stad;Kartverket;61,91392;5,72436;Koblet til hovedled;16,5
 Jarbryggja;Kai · Stad;Kartverket;61,91679;5,83795;Koblet til hovedled;19,6
-Jernbanebrygga;Kai · Fredrikstad;Kartverket;59,21196;10,9605;Mangler kontrollert forbindelse;
+Jernbanebrygga;Kai · Fredrikstad;Kartverket;59,21196;10,9605;Koblet til hovedled;0,1
 Jernbanebrygga;Kai · Skien;Kartverket;59,20276;9,61466;Mangler kontrollert forbindelse;
-Jernbanekaia;Kai · Fredrikstad;Kartverket;59,21165;10,96028;Mangler kontrollert forbindelse;
+Jernbanekaia;Kai · Fredrikstad;Kartverket;59,21165;10,96028;Koblet til hovedled;0,1
 Jotne Havneterminal;Fredrikstad;Kystverket;59,211333;10,915667;Mangler kontrollert forbindelse;
 Jåttåvågen småbåthavn;Småbåthavn · Stavanger;Kartverket;58,91779;5,73546;Mangler kontrollert forbindelse;
 Kai 16;Kai · Trondheim;Kartverket;63,43839;10,39902;Mangler kontrollert forbindelse;
@@ -273,10 +273,10 @@ Leirvikhamna;Kai · Frøya;Kartverket;63,76173;8,67399;Mangler kontrollert forbi
 Leknes ferjekai;Ferjekai · Ørsta;Kartverket;62,20569;6,5343;Koblet til hovedled;19,1
 Lendinga;Brygge · Flakstad;Kartverket;68,16492;13,36664;Mangler kontrollert forbindelse;
 Liabygda ferjekai;Ferjekai · Stranda;Kartverket;62,30833;7,0058;Koblet til hovedled;31,9
-Lilleborgbrygga;Kai · Fredrikstad;Kartverket;59,1921;10,95029;Mangler kontrollert forbindelse;
+Lilleborgbrygga;Kai · Fredrikstad;Kartverket;59,1921;10,95029;Koblet til hovedled;0,3
 Liminghovden;Brygge · Lierne;Kartverket;64,69482;13,75183;Mangler kontrollert forbindelse;
 Linge ferjekai;Ferjekai · Fjord;Kartverket;62,28451;7,18726;Koblet til hovedled;37,3
-Lislebystranda;Brygge · Fredrikstad;Kartverket;59,22588;10,97976;Mangler kontrollert forbindelse;
+Lislebystranda;Brygge · Fredrikstad;Kartverket;59,22588;10,97976;Koblet til hovedled;1,1
 Listahavn;Havn · Farsund;Kartverket;58,09657;6,58269;Mangler kontrollert forbindelse;
 Ljønesgradden;Kai · Bodø;Kartverket;67,23823;15,00094;Koblet til hovedled;28,8
 Loen tenderkai;Olden · Stryn;Kystverket;61,87425;6,838167;Koblet til hovedled;52,7
@@ -307,21 +307,21 @@ Mibau Stema AS avd. Dirdal;Dirdal · Gjesdal;Kystverket;58,83852;6,16773;Koblet 
 Moelv brygge;Småbåthavn · Ringsaker;Kartverket;60,92432;10,68536;Mangler kontrollert forbindelse;
 Moelv småbåthavn;Småbåthavn · Ringsaker;Kartverket;60,92292;10,68903;Mangler kontrollert forbindelse;
 Moelven Van Severen AS Namsos;Namsos;Kystverket;64,459914;11,50694;Koblet til hovedled;24,4
-Moldegaard Maritime Logistics AS avd. Førde forsyningsanlegg;Førde · Sunnfjord;Kystverket;61,480483;5,808792;Mangler kontrollert forbindelse;
+Moldegaard Maritime Logistics AS avd. Førde forsyningsanlegg;Førde · Sunnfjord;Kystverket;61,480483;5,808792;Koblet til hovedled;25,9
 Molvikkaia;Kai · Fredrikstad;Kartverket;59,21335;10,93376;Mangler kontrollert forbindelse;
 Momrak brygge;Brygge · Fyresdal;Kartverket;59,12888;8,12556;Mangler kontrollert forbindelse;
 Monstad Industrikai;Monstad · Åfjord;Kystverket;63,953214;10,169398;Koblet til hovedled;11,6
 Monstad småbåthavn;Havn · Åfjord;Kartverket;63,9576;10,18363;Koblet til hovedled;12,0
 Moskenes ferjekai;Ferjekai · Moskenes;Kartverket;67,89993;13,04426;Mangler kontrollert forbindelse;
 Mosterhamn;Havn · Bømlo;Kartverket;59,70021;5,38556;Mangler kontrollert forbindelse;
-Movikkaia;Kai · Fredrikstad;Kartverket;59,19977;10,94762;Mangler kontrollert forbindelse;
+Movikkaia;Kai · Fredrikstad;Kartverket;59,19977;10,94762;Koblet til hovedled;0,1
 Munkebryggen;Kai · Bergen;Kartverket;60,39705;5,31597;Mangler kontrollert forbindelse;
 Muruvik havneanlegg kai;Muruvika · Malvik;Kystverket;63,437849;10,844714;Koblet til hovedled;13,0
 Muruvik Havneterminal;Muruvika · Malvik;Kystverket;63,437539;10,835351;Koblet til hovedled;12,1
 Mæl ferjehamn;Ferjekai · Tinn;Kartverket;59,93026;8,81236;Mangler kontrollert forbindelse;
 Møhlenpriskaien;Kai · Bergen;Kartverket;60,38343;5,31948;Mangler kontrollert forbindelse;
 Mølneelv;Brygge · Nordreisa - Ráisa - Raisi;Kartverket;69,80024;20,92584;Koblet til hovedled;18,3
-Nabbetorpbrygga;Brygge · Fredrikstad;Kartverket;59,21695;10,96841;Mangler kontrollert forbindelse;
+Nabbetorpbrygga;Brygge · Fredrikstad;Kartverket;59,21695;10,96841;Koblet til hovedled;0,5
 Namsos Havneanlegg;Namsos;Kystverket;64,459333;11,500667;Koblet til hovedled;24,2
 Narvikterminalen;Havn · Narvik;Kartverket;68,41219;17,42391;Mangler kontrollert forbindelse;
 Nauraksbrygga;Brygge · Nissedal;Kartverket;59,04677;8,46851;Mangler kontrollert forbindelse;
@@ -342,7 +342,7 @@ Nordfjordeid  Cruisehavn;Nordfjordeid · Stad;Kystverket;61,90473;5,98676;Koblet
 Nordhammervika havneanlegg;Hammarvika - Frøya · Frøya;Kystverket;63,711049;8,845057;Koblet til hovedled;14,0
 Nordre Nylandskai;Kai · Oslo;Kartverket;59,90582;10,75319;Mangler kontrollert forbindelse;
 Nordre Portør;Brygge · Kragerø;Kartverket;58,8068;9,42852;Mangler kontrollert forbindelse;
-Nordsjøterminalen;Kai · Eigersund;Kartverket;58,43789;5,97901;Mangler kontrollert forbindelse;
+Nordsjøterminalen;Kai · Eigersund;Kartverket;58,43789;5,97901;Koblet til hovedled;0,3
 Nordstranda;Småbåthavn · Lindesnes;Kartverket;58,02225;7,42396;Mangler kontrollert forbindelse;
 Norgesmøllene AS;Skien;Kystverket;59,187;9,625;Mangler kontrollert forbindelse;
 Norsbryggja;Brygge · Stad;Kartverket;61,91525;6,10543;Mangler kontrollert forbindelse;
@@ -384,9 +384,9 @@ Rognan Industrikai;Rognan · Saltdal;Kystverket;67,107333;15,389667;Koblet til h
 Romnesbrygga;Brygge · Nome;Kartverket;59,29789;9,28021;Mangler kontrollert forbindelse;
 Rosenborgkaia;Kai · Trondheim;Kartverket;63,43646;10,41252;Mangler kontrollert forbindelse;
 Rotsund ferjekai;Ferjekai · Nordreisa - Ráisa - Raisi;Kartverket;69,78474;20,61723;Koblet til hovedled;17,2
-Runde hamn;Havn · Herøy;Kartverket;62,39765;5,66084;Mangler kontrollert forbindelse;
-Rustadbrygga;Brygge · Horten;Kartverket;59,41263;10,48852;Mangler kontrollert forbindelse;
-Rutebåtkai;Kai · Vågan;Kartverket;68,23034;14,56618;Mangler kontrollert forbindelse;
+Runde hamn;Havn · Herøy;Kartverket;62,39765;5,66084;Koblet til hovedled;3,2
+Rustadbrygga;Brygge · Horten;Kartverket;59,41263;10,48852;Koblet til hovedled;2,0
+Rutebåtkai;Kai · Vågan;Kartverket;68,23034;14,56618;Koblet til hovedled;0,4
 Rutebåtkaia;Kai · Tvedestrand;Kartverket;58,62173;8,93184;Mangler kontrollert forbindelse;
 Rykkjem ferjekai;Ferjekai · Sunndal;Kartverket;62,87728;8,49219;Koblet til hovedled;29,5
 Rødvingbrygga;Brygge · Smøla;Kartverket;63,51999;7,94896;Mangler kontrollert forbindelse;
@@ -401,11 +401,11 @@ Seaworks havn;Harstad;Kystverket;68,78479;16,547641;Mangler kontrollert forbinde
 Seiersborgbrygga;Brygge · Fredrikstad;Kartverket;59,21541;10,92065;Mangler kontrollert forbindelse;
 Seiersborgbrygga;Kai · Fredrikstad;Kartverket;59,21508;10,92303;Mangler kontrollert forbindelse;
 Seierstad ferjekai;Ferjekai · Namsos - Nåavmesjenjaelmie;Kartverket;64,63774;11,34536;Koblet til hovedled;14,8
-Seimskaien;Kai · Bergen;Kartverket;60,43619;5,45979;Mangler kontrollert forbindelse;
+Seimskaien;Kai · Bergen;Kartverket;60,43619;5,45979;Koblet til hovedled;17,2
 Selvær ferjekai;Ferjekai · Træna;Kartverket;66,58422;12,22152;Mangler kontrollert forbindelse;
 Sigersvollstranda;Havn · Farsund;Kartverket;58,17631;6,69762;Mangler kontrollert forbindelse;
 Sigtunbryggja;Brygge · Fyresdal;Kartverket;59,17647;8,0866;Mangler kontrollert forbindelse;
-Sirevåg Nord;Sirevåg · Hå;Kystverket;58,505383;5,790457;Mangler kontrollert forbindelse;
+Sirevåg Nord;Sirevåg · Hå;Kystverket;58,505383;5,790457;Koblet til hovedled;3,2
 Sistranda gjestehavn;Havn · Frøya;Kartverket;63,73627;8,83687;Koblet til hovedled;15,2
 Sistranda havneanlegg;Sistranda · Frøya;Kystverket;63,735758;8,838317;Koblet til hovedled;15,0
 Sjufarhylla;Småbåthavn · Overhalla;Kartverket;64,46819;12,06418;Mangler kontrollert forbindelse;
@@ -471,13 +471,13 @@ Tavern;Kai · Trondheim;Kartverket;63,43433;10,40594;Mangler kontrollert forbind
 Tavern;Kai · Trondheim;Kartverket;63,43433;10,40594;Mangler kontrollert forbindelse;
 Thaulowkaia;Kai · Trondheim;Kartverket;63,43593;10,4132;Mangler kontrollert forbindelse;
 Tinn brygge;Brygge · Tinn;Kartverket;59,97874;8,77053;Mangler kontrollert forbindelse;
-Titanbrygga;Kai · Fredrikstad;Kartverket;59,18739;10,95199;Mangler kontrollert forbindelse;
+Titanbrygga;Kai · Fredrikstad;Kartverket;59,18739;10,95199;Koblet til hovedled;0,3
 TMV-kaia;Kai · Trondheim;Kartverket;63,43478;10,41069;Mangler kontrollert forbindelse;
 Toftehjørnet;Kai · Sarpsborg;Kartverket;59,26273;11,034;Mangler kontrollert forbindelse;
-Tollbodbrygga;Brygge · Fredrikstad;Kartverket;59,20539;10,94948;Mangler kontrollert forbindelse;
+Tollbodbrygga;Brygge · Fredrikstad;Kartverket;59,20539;10,94948;Koblet til hovedled;0,1
 Tollbodbrygga;Brygge · Sarpsborg;Kartverket;59,27137;11,0938;Mangler kontrollert forbindelse;
-Tollbodkaia;Kai · Fredrikstad;Kartverket;59,20558;10,94982;Mangler kontrollert forbindelse;
-Tollbodkaia Havneanlegg;Fredrikstad;Kystverket;59,2055;10,950333;Mangler kontrollert forbindelse;
+Tollbodkaia;Kai · Fredrikstad;Kartverket;59,20558;10,94982;Koblet til hovedled;0,1
+Tollbodkaia Havneanlegg;Fredrikstad;Kystverket;59,2055;10,950333;Koblet til hovedled;0,1
 Tollbubrygga;Brygge · Halden;Kartverket;59,11878;11,38752;Koblet til hovedled;1,2
 Tomtekaia;Kai · Oslo;Kartverket;59,90602;10,75484;Mangler kontrollert forbindelse;
 Tomtekaia;Kai · Oslo;Kartverket;59,90602;10,75484;Mangler kontrollert forbindelse;
@@ -495,7 +495,7 @@ Trollbukt kai;Kai · Lebesby;Kartverket;70,48948;27,05645;Koblet til hovedled;36
 Tronskai;Brygge · Hol;Kartverket;60,67305;7,90245;Mangler kontrollert forbindelse;
 Trontveitbryggja;Brygge · Nissedal;Kartverket;59,09659;8,49099;Mangler kontrollert forbindelse;
 Trosvikstranda;Kai · Fredrikstad;Kartverket;59,21498;10,92783;Mangler kontrollert forbindelse;
-Træna ferjekai;Ferjekai · Træna;Kartverket;66,50166;12,10205;Mangler kontrollert forbindelse;
+Træna ferjekai;Ferjekai · Træna;Kartverket;66,50166;12,10205;Koblet til hovedled;23,9
 Tunhovdbryggja;Brygge · Nore og Uvdal;Kartverket;60,451;8,77719;Mangler kontrollert forbindelse;
 Tveit brygge;Brygge · Nome;Kartverket;59,32274;8,99571;Mangler kontrollert forbindelse;
 Tveitestø;Brygge · Alver;Kartverket;60,66096;5,3544;Koblet til hovedled;15,4
@@ -504,7 +504,7 @@ Tytebærvika havneanlegg;Tytebærvika · Lyngen;Kystverket;69,598528;19,960806;K
 Tømmerkaia Kragerø;Kragerø;Kystverket;58,893265;9,373746;Mangler kontrollert forbindelse;
 Ulefoss brygge;Brygge · Nome;Kartverket;59,28538;9,26739;Mangler kontrollert forbindelse;
 Ulvik Cruisehavn, Brakanes;Ulvik;Kystverket;60,567163;6,916467;Koblet til hovedled;13,1
-Unger Fabrikker AS;Fredrikstad;Kystverket;59,216833;10,968;Mangler kontrollert forbindelse;
+Unger Fabrikker AS;Fredrikstad;Kystverket;59,216833;10,968;Koblet til hovedled;0,5
 Valberg;Brygge · Kragerø;Kartverket;58,88004;9,4097;Mangler kontrollert forbindelse;
 Valebjørgbrygga;Brygge · Fyresdal;Kartverket;59,06761;8,25528;Mangler kontrollert forbindelse;
 Valebø brygge;Brygge · Skien;Kartverket;59,30549;9,31944;Mangler kontrollert forbindelse;
@@ -544,9 +544,9 @@ Zachariasbryggen;Kai · Bergen;Kartverket;60,39526;5,32444;Mangler kontrollert f
 Ølen Betong AS - Ølensvåg;Ølen · Vindafjord;Kystverket;59,604224;5,759712;Koblet til hovedled;14,9
 Ølhammaren ferjekai;Ferjekai · Namsos - Nåavmesjenjaelmie;Kartverket;64,63646;11,36019;Koblet til hovedled;14,9
 Øra Havneanlegg;Fredrikstad;Kystverket;59,184556;10,958306;Mangler kontrollert forbindelse;
-Ørakaia;Kai · Fredrikstad;Kartverket;59,1893;10,95117;Mangler kontrollert forbindelse;
+Ørakaia;Kai · Fredrikstad;Kartverket;59,1893;10,95117;Koblet til hovedled;0,4
 Østkaia;Kai · Porsanger - Porsáŋgu - Porsanki;Kartverket;70,31884;25,08473;Koblet til hovedled;45,0
-Østsidens D/S-brygge;Brygge · Fredrikstad;Kartverket;59,20499;10,95354;Mangler kontrollert forbindelse;
+Østsidens D/S-brygge;Brygge · Fredrikstad;Kartverket;59,20499;10,95354;Koblet til hovedled;0,2
 Øverås ferjekai;Ferjekai · Molde;Kartverket;62,63116;8,11996;Mangler kontrollert forbindelse;
 Øvre Alvim kai;Kai · Sarpsborg;Kartverket;59,26828;11,08257;Mangler kontrollert forbindelse;
 Øvre Elvehavna;Havn · Trondheim;Kartverket;63,43313;10,40616;Mangler kontrollert forbindelse;

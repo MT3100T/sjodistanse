@@ -1207,6 +1207,10 @@ function planHybrid(portPlace, offshorePlace) {
     return lastHybridPlan;
 }
 
+function hybridSeaPath(search, entry, position) {
+    return reversePath(terminalPath(search,entry,position,4)).map(leg => ({...leg,kind:4}));
+}
+
 function hybridViaPassage(plan, via) {
     const {port,offshore,coastal,atSea} = plan;
     if (!Number.isFinite(coastal.costs[via])) return null;
@@ -1219,7 +1223,7 @@ function hybridViaPassage(plan, via) {
     const exit = chooseArrival(onward,exits.map(node => [node,atSea.costs[node]]));
     if (exit === -1) return null;
     return [...inbound,...onward.path(exit).legs,
-        ...reversePath(terminalPath(atSea,exit,offshore.position,4))];
+        ...hybridSeaPath(atSea,exit,offshore.position)];
 }
 
 function offshoreViaFairway(start,end,via = null) {
@@ -1227,7 +1231,7 @@ function offshoreViaFairway(start,end,via = null) {
     const plan = planHybrid(startsAtPort ? start : end,startsAtPort ? end : start);
     const {port,offshore,coastal,atSea,entry} = plan;
     const path = via !== null ? hybridViaPassage(plan,via) : entry === undefined ? null :
-        [...harborPath(port,coastal,entry),...reversePath(terminalPath(atSea,entry,offshore.position,4))];
+        [...harborPath(port,coastal,entry),...hybridSeaPath(atSea,entry,offshore.position)];
     return path && (startsAtPort ? path : reversePath(path));
 }
 

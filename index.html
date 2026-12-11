@@ -1837,7 +1837,7 @@ function calculate(fit = true) {
     el('resultNote').textContent = automaticMethod(method)
         ? fmt(distance ? fairway : 0,1) + ' nm i farled · ' + (offshore ? fmt(offshore,1) + ' nm havstrekk · ' : '') + fmt(Math.max(0,distance-fairway-offshore),1) +
             ' nm beregnede forbindelser.' + (method === 'fairway' && distance && !fairway ? ' Denne ruten inneholder ingen registrert farled.' : '') + (local ? ' Av disse er ' + fmt(local,1) + ' nm lokal forbindelse.' : '') +
-            (offsets.length ? ' Målt fra eller til innseilingspunktet ved ' + offsets.join(' og ') + '.' : '') + ' Planleggingsklaring til installasjoner: ' + fmt(vesselBuffer()*1852,1) + ' m fra rutelinja. Kun til planlegging.'
+            (offsets.length ? ' Målt fra eller til innseilingspunktet ved ' + offsets.join(' og ') + '.' : '')
         : method === 'manual' ? 'Strekningene mellom veipunktene kontrolleres ikke mot land eller grunner.'
         : 'Luftlinje mellom koordinatene. Linjen kan krysse land og installasjonssoner.';
     el('results').hidden = false;

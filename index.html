@@ -696,8 +696,9 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <div class="field"><label for="to" id="toLabel">Til havn</label><input id="to" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toOptions" autocomplete="off" placeholder="Søk etter ankomststed"><div class="options" id="toOptions" role="listbox" hidden></div><small class="choice" id="toInfo"></small><div class="coord" id="toCoord" hidden></div></div>
 <div class="dual">
 <div><label for="speed">Fart over grunn</label><div class="unit"><input id="speed" value="12" inputmode="decimal" aria-describedby="error"><span>knop</span></div></div>
-<div><label for="method">Rutemetode</label><select id="method"><option value="auto">Korteste sjørute</option><option value="manual">Egne veipunkter</option><option value="direct">Direkte avstand</option></select></div>
+<div><label for="method">Rutemetode</label><select id="method"><option value="auto">Korteste sjørute</option><option value="fairway">Prioriter farled</option><option value="manual">Egne veipunkter</option><option value="direct">Direkte avstand</option></select></div>
 </div>
+<p id="fairwayHelp" class="note" hidden>Prioriterer Kystverkets hoved- og bileder. Beregningen sjekker ikke dybde, brohøyde, bredde eller restriksjoner for fartøyet.</p>
 <div id="manual" hidden><div class="toolrow"><button id="addMap" class="secondary" type="button">Legg til på kartet</button><button id="addCoords" class="secondary" type="button">Tast koordinater</button></div><ol class="waylist" id="waypoints"></ol><div id="wayCoord" class="coord" hidden></div></div>
 <button class="submit" type="submit">Beregn distanse og tid</button>
 <p id="error" class="error" role="alert" hidden></p>
@@ -716,7 +717,7 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 </div>
 <details class="sources" id="kilder"><summary>Datakilder, dekning og beregningsmetode</summary>
 <p id="counts"></p><p>Flyterigglisten kommer fra Sokkeldirektoratet. Når AIS er tilkoblet, oppdateres kartposisjonene hvert minutt for rigger som gjenkjennes ved navn i BarentsWatch. Tidspunktet for siste mottatte posisjon vises ved valgt rigg. Den nedlastede filen bruker de innebygde kart- og rutedataene.</p>
-<p>Automatiske ruter bruker hoved- og bileder sammen med beregnede forbindelser i et forenklet kystkart. Standardvalget er den korteste forbindelsen i dette rutenettet målt i nautiske mil. Lokale forbindelser følger vannet slik det er tegnet i kystgrunnlaget. Der en registrert posisjon ligger på land i kartgrunnlaget, kan den nye beregningen starte eller slutte ved et nærliggende innseilingspunkt. Avstanden til registrert posisjon vises separat. Enkelte eldre kaiforbindelser kan krysse den forenklede kystlinjen. Kaier ved innsjøer eller vannveier uten dokumentert forbindelse til rutenettet kan mangle automatisk sjørute. Direkte avstand kan gå over land.</p>
+<p>Automatiske ruter bruker hoved- og bileder sammen med beregnede forbindelser i et forenklet kystkart. Standardvalget er den korteste forbindelsen i rutenettet. «Prioriter farled» vekter nautiske mil utenfor registrert farled fire ganger så høyt i rutesøket. Distanse og seilingstid beregnes ut fra den faktiske lengden på den valgte ruten. Lokale forbindelser følger vannet slik det er tegnet i kystgrunnlaget. Der en registrert posisjon ligger på land i kartgrunnlaget, kan den nye beregningen starte eller slutte ved et nærliggende innseilingspunkt. Avstanden til registrert posisjon vises separat. Enkelte eldre kaiforbindelser kan krysse den forenklede kystlinjen. Kaier ved innsjøer eller vannveier uten dokumentert forbindelse til rutenettet kan mangle automatisk sjørute. Direkte avstand kan gå over land.</p>
 <p>Distansen er summen av storsirkelavstandene mellom rutepunktene. Tiden er distansen delt på oppgitt fart over grunn. Planleggingsestimatet tar ikke hensyn til dybde, vær, restriksjoner, sikkerhetssoner eller fartøyets krav. For offshore ender målingen ved installasjonens registrerte koordinat. Bruk oppdaterte offisielle sjøkart og godkjent seilingsplan ved navigasjon.</p>
 <div class="site-links"><a href="https://kartkatalog.geonorge.no/Metadata/uuid/8ff1538a-a93c-4391-8d6f-e57fca705466" target="_blank" rel="noopener">Kystverket · farleder</a><a href="https://services.kystverket.no/wfs.ashx?service=WFS&amp;request=GetCapabilities" target="_blank" rel="noopener">Kystverket · ISPS-havneanlegg</a><a href="https://api.kartverket.no/stedsnavn/v1/" target="_blank" rel="noopener">Kartverket · stedsnavn</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/fixed" target="_blank" rel="noopener">Sokkeldirektoratet · faste innretninger</a><a href="https://osmdata.openstreetmap.de/data/land-polygons.html" target="_blank" rel="noopener">© OpenStreetMap-bidragsytere · kystlinje</a><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap · lokale vannflater fra OpenStreetMap</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/moveable" target="_blank" rel="noopener">Sokkeldirektoratet · flyttbare innretninger</a><a href="https://nais.kystverket.no/" target="_blank" rel="noopener">Kystverket · åpen AIS-visning (NAIS)</a><a href="https://developer.barentswatch.no/docs/AIS/live-ais-api" target="_blank" rel="noopener">BarentsWatch · AIS</a><a href="https://akerbp.com/en/project/yggdrasil/" target="_blank" rel="noopener">Aker BP · Yggdrasil</a><a href="https://routeinfo.no/" target="_blank" rel="noopener">Kystverket · Routeinfo</a></div>
 </details>
@@ -908,7 +909,7 @@ for (const [a, b, kind] of data.edges) {
     adjacency[b].push([a, distance, kind]);
 }
 
-function suggestedRoute(start, end) {
+function suggestedRoute(start, end, preferFairway) {
     if (!start.links.length || !end.links.length) return null;
     const startPosition = start.coverage?.approach || start.pos;
     const endPosition = end.coverage?.approach || end.pos;
@@ -932,7 +933,7 @@ function suggestedRoute(start, end) {
         if (targetLinks.has(from)) relax(last, nauticalDistance(nodes[from], endPosition), 1);
 
         function relax(to, miles, kind) {
-            const newCost = cost + miles;
+            const newCost = cost + miles * (preferFairway && kind !== 0 ? 4 : 1);
             if (newCost >= costs[to]) return;
             costs[to] = newCost;
             parents[to] = from;
@@ -1037,7 +1038,7 @@ function draw(segments = [], fit = false) {
         positions.push(place.pos);
     }
 
-    const onRoute = place => segments.length && el('method').value === 'auto' && place?.coverage?.approach
+    const onRoute = place => segments.length && automaticMethod(el('method').value) && place?.coverage?.approach
         ? {...place, pos:place.coverage.approach, name:place.name + ' · beregnet innseilingspunkt'} : place;
     marker(onRoute(state.from), 'A', '');
     if (el('method').value === 'manual') state.waypoints.forEach((pos,i) =>
@@ -1228,7 +1229,12 @@ function setMode(mode, reversed) {
     }
 }
 
+function automaticMethod(method) {
+    return method === 'auto' || method === 'fairway';
+}
+
 function changeMethod() {
+    el('fairwayHelp').hidden = el('method').value !== 'fairway';
     const manual = el('method').value === 'manual';
     el('manual').hidden = !manual;
     if (!manual && state.pick === 'way') setPick(null);
@@ -1271,7 +1277,7 @@ function useCoordinate(which, position) {
         : {name, pos:position, source:'Egen koordinat', links};
     setPlace(which,place);
     if (links.length && state.from && state.to && el('method').value !== 'manual') calculate();
-    if (!links.length && el('method').value === 'auto') {
+    if (!links.length && automaticMethod(el('method').value)) {
         el('method').value = 'manual';
         changeMethod();
     }
@@ -1373,8 +1379,8 @@ function calculate(fit = true) {
     }
     const method = el('method').value;
     let segments;
-    if (method === 'auto') {
-        segments = nauticalDistance(from.pos,to.pos) < 1e-8 ? [] : suggestedRoute(from,to);
+    if (automaticMethod(method)) {
+        segments = nauticalDistance(from.pos,to.pos) < 1e-8 ? [] : suggestedRoute(from,to,method === 'fairway');
         if (!segments) {
             const unlinked = [from,to].filter(place => !place.links.length).map(place => place.name);
             const location = unlinked.length ? ' for ' + unlinked.join(' og ') : '';
@@ -1393,7 +1399,7 @@ function calculate(fit = true) {
     const distance = nauticalDistance(from.pos,to.pos) < 1e-8 && method !== 'manual' ? 0
         : segments.reduce((sum, leg) => sum + nauticalDistance(leg.from, leg.to),0);
     state.result = {distance};
-    el('resultHead').textContent = {auto:'Korteste sjørute i nettet',manual:'Rute via egne veipunkter',direct:'Direkte avstand'}[method];
+    el('resultHead').textContent = {auto:'Korteste sjørute i nettet',fairway:'Rute med farled prioritert',manual:'Rute via egne veipunkter',direct:'Direkte avstand'}[method];
     el('routeTitle').textContent = from.name + ' → ' + to.name;
     el('nm').textContent = fmt(distance,1) + ' nm';
     el('km').textContent = fmt(distance * 1.852,1) + ' km';
@@ -1401,9 +1407,9 @@ function calculate(fit = true) {
     const local = segments.filter(leg => leg.kind === 3).reduce((sum,leg) => sum+nauticalDistance(leg.from,leg.to),0);
     const offsets = distance ? [from,to].filter(place => place.coverage?.offset)
         .map(place => place.name + ' (' + fmt(place.coverage.offset) + ' m fra registrert posisjon)') : [];
-    el('resultNote').textContent = method === 'auto'
+    el('resultNote').textContent = automaticMethod(method)
         ? fmt(distance ? fairway : 0,1) + ' nm i farled · ' + fmt(Math.max(0,distance-fairway),1) +
-            ' nm beregnede forbindelser.' + (local ? ' Av disse er ' + fmt(local,1) + ' nm lokal forbindelse.' : '') +
+            ' nm beregnede forbindelser.' + (method === 'fairway' && distance && !fairway ? ' Denne ruten inneholder ingen registrert farled.' : '') + (local ? ' Av disse er ' + fmt(local,1) + ' nm lokal forbindelse.' : '') +
             (offsets.length ? ' Målt fra eller til innseilingspunktet ved ' + offsets.join(' og ') + '.' : '') + ' Kun til planlegging.'
         : method === 'manual' ? 'Strekningene mellom veipunktene kontrolleres ikke mot land eller grunner.'
         : 'Korteste avstand mellom koordinatene. Linjen kan gå over land.';

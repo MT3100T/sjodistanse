@@ -745,7 +745,7 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <p>Automatiske kystruter bruker registrerte hovedleder, med lokal tilkobling ved kaia. Korte skjøter mellom farledslinjene ligger innenfor registrerte farledsarealer. Havn til installasjon og omvendt velger overgangen som gir kortest samlet seilas gjennom farleden og over havet. Mellom installasjoner brukes korteste sjørute i modellen. Distanse og seilingstid beregnes ut fra den faktiske lengden på den valgte ruten. Lokale forbindelser følger vannet slik det er tegnet i kystgrunnlaget. Der en registrert posisjon ligger på land i kartgrunnlaget, kan den nye beregningen starte eller slutte ved et nærliggende innseilingspunkt. Avstanden til registrert posisjon vises separat. Enkelte eldre kaiforbindelser kan krysse den forenklede kystlinjen. Kaier ved innsjøer eller vannveier uten dokumentert forbindelse til rutenettet kan mangle automatisk sjørute. Direkte avstand kan gå over land.</p>
 <p>Automatiske ruter kontrolleres mot kartlagt land, Kartverkets skjær og registrerte grunner ned til 10 m. På havstrekk brukes større avstand til kyst og disse punktene. Punktdataene gir ingen sammenhengende dybdekontroll eller fartøytilpasset kjølklaring. Bruk offisielle sjøkart og godkjent seilingsplan ved navigasjon.</p>
 <p>Oppgitt fartøylengde brukes i avstandsberegningen til installasjoner. Ruten holder 500 m pluss en halv fartøylengde fra en registrert installasjons posisjon til rutelinja. Farledsdataene har ingen fullstendig oversikt over fartøysgrenser for lengde, dypgående, bredde eller høyde. Mellom installasjoner brukes samme avstand til flytende installasjoner med kjent posisjon. Tilkoblingen ved avgangs- og ankomstinstallasjonen kan gå innenfor avstanden ved endepunktet, også ved nærliggende faste anlegg på samme felt. Avstanden representerer ingen juridisk sikkerhetssone.</p>
-<p>For havn og installasjon beregnes inntil to ruter for den valgte strekningen, sortert etter samlet distanse. Seilaser sorteres etter samlet distanse, med minst tre nautiske mil mellom foreslåtte overganger. Forslagene bruker ulike registrerte hovedleder og en omveisgrense på 25 prosent av korteste rute, med minst 10 og høyst 30 nautiske mil. Kartet og ruteforslagene omfatter ingen værvurdering.</p>
+<p>For havn og installasjon beregnes inntil tre ruter for den valgte strekningen, sortert etter samlet distanse. Seilaser sorteres etter samlet distanse, med minst tre nautiske mil mellom foreslåtte overganger. Forslagene bruker ulike registrerte hovedleder og en omveisgrense på 25 prosent av korteste rute, med minst 10 og høyst 30 nautiske mil. Kartet og ruteforslagene omfatter ingen værvurdering.</p>
 <p>Distansen er summen av storsirkelavstandene mellom rutepunktene. Tiden er distansen delt på oppgitt fart over grunn. Planleggingsestimatet tar ikke hensyn til dybde, vær, restriksjoner, sikkerhetssoner eller fartøyets krav. For offshore ender målingen ved installasjonens registrerte koordinat. Bruk oppdaterte offisielle sjøkart og godkjent seilingsplan ved navigasjon.</p>
 <div class="site-links"><a href="https://kartkatalog.geonorge.no/Metadata/uuid/8ff1538a-a93c-4391-8d6f-e57fca705466" target="_blank" rel="noopener">Kystverket · farleder</a><a href="https://kartkatalog.geonorge.no/Metadata/uuid/1e8d7811-87ea-429a-8d97-4ea6bbf6e010" target="_blank" rel="noopener">Kystverket · farledsareal</a><a href="https://services.kystverket.no/wfs.ashx?service=WFS&amp;request=GetCapabilities" target="_blank" rel="noopener">Kystverket · ISPS-havneanlegg</a><a href="https://api.kartverket.no/stedsnavn/v1/" target="_blank" rel="noopener">Kartverket · stedsnavn</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/fixed" target="_blank" rel="noopener">Sokkeldirektoratet · faste innretninger</a><a href="https://osmdata.openstreetmap.de/data/land-polygons.html" target="_blank" rel="noopener">© OpenStreetMap-bidragsytere · kystlinje</a><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap · lokale vannflater fra OpenStreetMap</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/moveable" target="_blank" rel="noopener">Sokkeldirektoratet · flyttbare innretninger</a><a href="https://nais.kystverket.no/" target="_blank" rel="noopener">Kystverket · åpen AIS-visning (NAIS)</a><a href="https://developer.barentswatch.no/docs/AIS/live-ais-api" target="_blank" rel="noopener">BarentsWatch · AIS</a><a href="https://akerbp.com/en/project/yggdrasil/" target="_blank" rel="noopener">Aker BP · Yggdrasil</a><a href="https://wfs.geonorge.no/skwms1/wfs.dybdedata?service=WFS&amp;request=GetCapabilities" target="_blank" rel="noopener">Kartverket · skjær og grunner</a><a href="https://routeinfo.no/" target="_blank" rel="noopener">Kystverket · Routeinfo</a></div>
 </details>
@@ -1191,11 +1191,11 @@ function findInstallationAlternatives() {
         }
     }
     options.sort((a,b) => routeDistance(a.route)-routeDistance(b.route));
-    installationAlternatives = {key:installationKey(from,to),routes:[usual,...options.slice(0,1).map(option=>option.route)]};
+    installationAlternatives = {key:installationKey(from,to),routes:[usual,...options.slice(0,2).map(option=>option.route)]};
     const select = el('installationRoute');
     select.replaceChildren();
     installationAlternatives.routes.forEach((route,index) => select.add(new Option(
-        (index ? 'Nest korteste sjørute' : 'Korteste sjørute')+' · '+fmt(routeDistance(route),1)+' nm',String(index))));
+        (['Korteste sjørute','Nest korteste sjørute','Tredje sjørute'][index])+' · '+fmt(routeDistance(route),1)+' nm',String(index))));
     select.hidden = installationAlternatives.routes.length <= 1;
     el('installationAlternativesStatus').textContent = select.hidden ? 'Fant ingen annen rute med 500 m klaring i modellen.' : '';
     calculate(false);
@@ -1267,7 +1267,7 @@ function planHybrid(portPlace, offshorePlace) {
         const best = candidates[0].distance;
         const detourLimit = Math.max(10,Math.min(30,best*.25));
         for (const candidate of candidates) {
-            if (routes.length === 2 || candidate.distance > best+detourLimit) break;
+            if (routes.length === 3 || candidate.distance > best+detourLimit) break;
             const {node} = candidate;
             const differentExit = routes.every(route => nauticalDistance(data.nodes[route.node],data.nodes[node]) >= 3);
             if (!differentExit) continue;
@@ -1288,7 +1288,7 @@ function updatePassages(plan) {
     const previous = select.value;
     select.replaceChildren();
     plan.routes.forEach((route,index) => {
-        const title = index === 0 ? 'Korteste rute' : 'Nest korteste rute';
+        const title = ['Korteste rute','Nest korteste rute','Tredje rute'][index];
         const name = route.name ? ' · '+route.name : '';
         select.add(new Option(title+' · '+fmt(route.distance,1)+' nm'+name,index === 0 ? 'shortest' : 'via-'+route.node));
     });

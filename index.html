@@ -696,23 +696,11 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <div class="field"><label for="to" id="toLabel">Til havn</label><input id="to" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toOptions" autocomplete="off" placeholder="Søk etter ankomststed"><div class="options" id="toOptions" role="listbox" hidden></div><small class="choice" id="toInfo"></small><div class="coord" id="toCoord" hidden></div></div>
 <div class="dual">
 <div><label for="speed">Fart over grunn</label><div class="unit"><input id="speed" value="12" inputmode="decimal" aria-describedby="error"><span>knop</span></div></div>
-<div><label for="method">Rutemetode</label><select id="method"><option value="auto">Korteste sjørute</option><option value="coastal">Via hovedled</option><option value="hybrid">Havstrekk + hovedled</option><option value="fairway">Prioriter farled</option><option value="manual">Egne veipunkter</option><option value="direct">Direkte avstand</option></select></div>
+<div><label for="method">Rutemetode</label><select id="method"><option value="auto">Korteste sjørute</option><option value="coastal">Via hovedled</option><option value="hybrid">Havstrekk + hovedled</option><option value="manual">Egne veipunkter</option><option value="direct">Direkte avstand</option></select></div>
 </div>
 <div class="dual" id="vesselLength"><div><label for="shipLength">Lengde over alt</label><div class="unit"><input id="shipLength" type="number" min="80" max="120" step="any" value="100"><span>m</span></div></div></div>
 <p id="fairwayHelp" class="note" hidden>Seilas langs kysten følger Kystverkets registrerte hovedleder. Beregningen sjekker ikke dybde, brohøyde, bredde eller restriksjoner for fartøyet.</p>
 <p id="hybridHelp" class="note" hidden>Korteste samlede rute via hovedled og over åpent hav. Havstrekket holder avstand til kartlagte skjær, grunner og kyst.</p>
-<div id="passageControl" class="coord" hidden>
-<label for="passage">Farledsalternativ</label>
-<select id="passage">
-<option value="shortest">Korteste samlede rute</option>
-</select>
-<p id="passageStatus" class="note" aria-live="polite" hidden></p>
-</div>
-<div id="installationAlternatives" class="coord" hidden>
-<button type="button" class="secondary" id="findInstallationAlternatives">Finn alternative sjøruter</button>
-<select id="installationRoute" aria-label="Sjørute mellom installasjoner" hidden></select>
-<p id="installationAlternativesStatus" class="note" aria-live="polite"></p>
-</div>
 <details id="floatingControl" class="coord" hidden>
 <summary>Flytende installasjoner på kartet</summary>
 <p class="note">Sjøruten holder 500 m til tilgjengelige riggposisjoner og punktene du markerer. Liveposisjoner er ikke tilgjengelige på GitHub Pages.</p>
@@ -726,7 +714,6 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <div id="results" class="result" aria-live="polite" hidden>
 <h2 id="resultHead">Distanse og seilingstid</h2><p id="routeTitle" class="route-title"></p>
 <div class="metrics"><div class="metric"><small>Distanse</small><strong id="nm"></strong><span id="km"></span></div><div class="metric"><small>Estimert tid</small><strong id="duration"></strong><span id="knots"></span></div></div>
-<p class="note" id="routeComparison" hidden></p>
 <p class="note" id="resultNote"></p>
 </div>
 </section>
@@ -745,7 +732,7 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <p>Automatiske kystruter bruker registrerte hovedleder, med lokal tilkobling ved kaia. Korte skjøter mellom farledslinjene ligger innenfor registrerte farledsarealer. Havn til installasjon og omvendt velger overgangen som gir kortest samlet seilas gjennom farleden og over havet. Mellom installasjoner brukes korteste sjørute i modellen. Distanse og seilingstid beregnes ut fra den faktiske lengden på den valgte ruten. Lokale forbindelser følger vannet slik det er tegnet i kystgrunnlaget. Der en registrert posisjon ligger på land i kartgrunnlaget, kan den nye beregningen starte eller slutte ved et nærliggende innseilingspunkt. Avstanden til registrert posisjon vises separat. Enkelte eldre kaiforbindelser kan krysse den forenklede kystlinjen. Kaier ved innsjøer eller vannveier uten dokumentert forbindelse til rutenettet kan mangle automatisk sjørute. Direkte avstand kan gå over land.</p>
 <p>Automatiske ruter kontrolleres mot kartlagt land, Kartverkets skjær og registrerte grunner ned til 10 m. På havstrekk brukes større avstand til kyst og disse punktene. Punktdataene gir ingen sammenhengende dybdekontroll eller fartøytilpasset kjølklaring. Bruk offisielle sjøkart og godkjent seilingsplan ved navigasjon.</p>
 <p>Oppgitt fartøylengde brukes i avstandsberegningen til installasjoner. Ruten holder 500 m pluss en halv fartøylengde fra en registrert installasjons posisjon til rutelinja. Farledsdataene har ingen fullstendig oversikt over fartøysgrenser for lengde, dypgående, bredde eller høyde. Mellom installasjoner brukes samme avstand til flytende installasjoner med kjent posisjon. Tilkoblingen ved avgangs- og ankomstinstallasjonen kan gå innenfor avstanden ved endepunktet, også ved nærliggende faste anlegg på samme felt. Avstanden representerer ingen juridisk sikkerhetssone.</p>
-<p>For havn og installasjon beregnes inntil tre ruter for den valgte strekningen, sortert etter samlet distanse. Seilaser sorteres etter samlet distanse, med større avstand mellom alternative utseilinger på lengre turer. Minsteavstanden er 3–20 nautiske mil, avhengig av rutelengden. Forslagene bruker ulike registrerte hovedleder og en omveisgrense på 25 prosent av korteste rute, med minst 10 og høyst 30 nautiske mil. Kartet og ruteforslagene omfatter ingen værvurdering.</p>
+
 <p>Distansen er summen av storsirkelavstandene mellom rutepunktene. Tiden er distansen delt på oppgitt fart over grunn. Planleggingsestimatet tar ikke hensyn til dybde, vær, restriksjoner, sikkerhetssoner eller fartøyets krav. For offshore ender målingen ved installasjonens registrerte koordinat. Bruk oppdaterte offisielle sjøkart og godkjent seilingsplan ved navigasjon.</p>
 <div class="site-links"><a href="https://kartkatalog.geonorge.no/Metadata/uuid/8ff1538a-a93c-4391-8d6f-e57fca705466" target="_blank" rel="noopener">Kystverket · farleder</a><a href="https://kartkatalog.geonorge.no/Metadata/uuid/1e8d7811-87ea-429a-8d97-4ea6bbf6e010" target="_blank" rel="noopener">Kystverket · farledsareal</a><a href="https://services.kystverket.no/wfs.ashx?service=WFS&amp;request=GetCapabilities" target="_blank" rel="noopener">Kystverket · ISPS-havneanlegg</a><a href="https://api.kartverket.no/stedsnavn/v1/" target="_blank" rel="noopener">Kartverket · stedsnavn</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/fixed" target="_blank" rel="noopener">Sokkeldirektoratet · faste innretninger</a><a href="https://osmdata.openstreetmap.de/data/land-polygons.html" target="_blank" rel="noopener">© OpenStreetMap-bidragsytere · kystlinje</a><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap · lokale vannflater fra OpenStreetMap</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/moveable" target="_blank" rel="noopener">Sokkeldirektoratet · flyttbare innretninger</a><a href="https://nais.kystverket.no/" target="_blank" rel="noopener">Kystverket · åpen AIS-visning (NAIS)</a><a href="https://developer.barentswatch.no/docs/AIS/live-ais-api" target="_blank" rel="noopener">BarentsWatch · AIS</a><a href="https://akerbp.com/en/project/yggdrasil/" target="_blank" rel="noopener">Aker BP · Yggdrasil</a><a href="https://wfs.geonorge.no/skwms1/wfs.dybdedata?service=WFS&amp;request=GetCapabilities" target="_blank" rel="noopener">Kartverket · skjær og grunner</a><a href="https://routeinfo.no/" target="_blank" rel="noopener">Kystverket · Routeinfo</a></div>
 </details>
@@ -1110,34 +1097,27 @@ function waterConnection(a,b,distance) {
     return covered(b) && covered(a) && samples.slice(1,-1).every(covered);
 }
 
-function suggestedRoute(start,end,preferFairway,avoid = []) {
+function suggestedRoute(start,end) {
     const obstacles = state.mode === 'installation' ? movingObstacles(start,end) : [];
     const seaRoute = state.mode === 'installation';
     const a=terminalLinks(start,obstacles,seaRoute), b=terminalLinks(end,obstacles,seaRoute);
-    const permitted = (from,to,length) => clearOfObstacles(avoid,from,to,length,[],2);
     const distance=nauticalDistance(a.position,b.position);
-    if (!preferFairway && state.mode === 'installation' &&
+    if (state.mode === 'installation' &&
         clearOfObstacles(surfaceInstallations,a.position,b.position,distance,[start,end],vesselBuffer()) &&
         clearOfObstacles(obstacles,a.position,b.position,distance,[start,end],vesselBuffer()) &&
-        permitted(a.position,b.position,distance) && waterConnection(a.position,b.position,distance)) {
+        waterConnection(a.position,b.position,distance)) {
         return [{from:a.position,to:b.position,kind:4}];
     }
-    const first = avoid.length ? a.links.filter(([node,length]) => permitted(a.position,data.nodes[node],length)) : a.links;
-    const last = avoid.length ? b.links.filter(([node,length]) => permitted(b.position,data.nodes[node],length)) : b.links;
-    const search=networkSearch(first,node => {
+    const search=networkSearch(a.links,node => {
         const permittedEdges = seaRoute ? availableLinks(node).filter(([to,,kind]) =>
             kind === 0 || kind === 5 || openSeaEdges.has(edgeKey(node,to))) : availableLinks(node);
-        const edges = obstacles.length || avoid.length ? permittedEdges.filter(([to,length]) =>
-            clearOfObstacles(obstacles,data.nodes[node],data.nodes[to],length,[],vesselBuffer()) &&
-            permitted(data.nodes[node],data.nodes[to],length)) : permittedEdges;
-        return preferFairway ? edges.map(([to,length,kind]) => [to,kind === 0 ? length : 4*length,kind]) : edges;
+        return obstacles.length ? permittedEdges.filter(([to,length]) =>
+            clearOfObstacles(obstacles,data.nodes[node],data.nodes[to],length,[],vesselBuffer())) : permittedEdges;
     });
-    const best=chooseArrival(search,last);
+    const best=chooseArrival(search,b.links);
     if (best === -1) return null;
     return [...terminalPath(search,best,a.position),{from:data.nodes[best],to:b.position,kind:1}];
 }
-
-let installationAlternatives;
 
 function routePointAt(legs,fraction) {
     let remaining = routeDistance(legs)*fraction;
@@ -1149,56 +1129,6 @@ function routePointAt(legs,fraction) {
         remaining -= length;
     }
     return legs.at(-1).to;
-}
-
-function installationKey(start,end) {
-    return JSON.stringify([start.name,start.pos,end.name,end.pos,shipLength(),movingObstacles(start,end).map(place => [place.id,place.pos])]);
-}
-
-function findInstallationAlternatives() {
-    const {from,to} = state;
-    if (!from?.pos || !to?.pos || !(shipLength() >= 80 && shipLength() <= 120)) {
-        calculate(false);
-        return;
-    }
-    const usual = suggestedRoute(from,to,false);
-    if (!usual?.length) {
-        calculate(false);
-        return;
-    }
-    const options = [], signatures = new Set();
-    const length = routeDistance(usual);
-    const limit = length + Math.max(10,Math.min(30,length*.25));
-    if (length >= 8) {
-        const sample = [.25,.5,.75];
-        const detours = sample.map(fraction => ({pos:routePointAt(usual,fraction)}));
-        function add(avoid) {
-            const route = suggestedRoute(from,to,false,avoid);
-            if (!route || routeDistance(route) > limit) return;
-            const signature = JSON.stringify(route.map(leg=>leg.to));
-            if (signatures.has(signature)) return;
-            signatures.add(signature);
-            options.push({route,avoid});
-        }
-        for (const obstacle of detours) add([obstacle]);
-        const firstRound = options.slice();
-        for (const candidate of firstRound) {
-            if (options.length >= 3) break;
-            for (const fraction of sample) {
-                add([...candidate.avoid,{pos:routePointAt(candidate.route,fraction)}]);
-                if (options.length >= 3) break;
-            }
-        }
-    }
-    options.sort((a,b) => routeDistance(a.route)-routeDistance(b.route));
-    installationAlternatives = {key:installationKey(from,to),routes:[usual,...options.slice(0,2).map(option=>option.route)]};
-    const select = el('installationRoute');
-    select.replaceChildren();
-    installationAlternatives.routes.forEach((route,index) => select.add(new Option(
-        (['Korteste sjørute','Nest korteste sjørute','Tredje sjørute'][index])+' · '+fmt(routeDistance(route),1)+' nm',String(index))));
-    select.hidden = installationAlternatives.routes.length <= 1;
-    el('installationAlternativesStatus').textContent = select.hidden ? 'Fant ingen annen rute med 500 m klaring i modellen.' : '';
-    calculate(false);
 }
 
 // Restrict the harbor approach to local connections and join the fairway
@@ -1262,58 +1192,16 @@ function planHybrid(portPlace, offshorePlace) {
     const candidates = [...fairwayNodes].filter(node => coastal.usesFairway[node] && Number.isFinite(atSea.costs[node]))
         .map(node => ({node,distance:coastal.costs[node] + atSea.costs[node]}))
         .sort((a,b) => a.distance-b.distance || a.node-b.node);
-    const routes=[];
-    if (candidates.length) {
-        const best = candidates[0].distance;
-        const detourLimit = Math.max(10,Math.min(30,best*.25));
-        // Keep nearby exits distinct on short trips, and avoid filling a
-        // longer offshore trip with variants of the same coastal departure.
-        const exitSeparation = Math.min(20,3+Math.max(0,best-200)*.18);
-        for (const candidate of candidates) {
-            if (routes.length === 3 || candidate.distance > best+detourLimit) break;
-            const {node} = candidate;
-            const differentExit = routes.every(route => nauticalDistance(data.nodes[route.node],data.nodes[node]) >= exitSeparation);
-            if (!differentExit) continue;
-            const coastalLegs = coastal.path(node).legs;
-            const firstFairway = coastalLegs.findLast(leg => leg.kind === 0);
-            const name = firstFairway && fairwayEdgeNames.get(
-                edgeKey(nodeForPosition.get(firstFairway.from),nodeForPosition.get(firstFairway.to)));
-            if (name && routes.some(route => route.name === name)) continue;
-            routes.push({...candidate,name});
-        }
-    }
-    lastHybridPlan = {portPlace,offshorePlace,offshorePosition:offshorePlace.pos,shipLength:shipLength(),port,offshore,coastal,atSea,candidates,routes};
+    const entry = candidates[0]?.node;
+    lastHybridPlan = {portPlace,offshorePlace,offshorePosition:offshorePlace.pos,shipLength:shipLength(),port,offshore,coastal,atSea,entry};
     return lastHybridPlan;
 }
 
-function updatePassages(plan) {
-    const select = el('passage');
-    const previous = select.value;
-    select.replaceChildren();
-    plan.routes.forEach((route,index) => {
-        const title = ['Korteste rute','Nest korteste rute','Tredje rute'][index];
-        const name = route.name ? ' · '+route.name : '';
-        select.add(new Option(title+' · '+fmt(route.distance,1)+' nm'+name,index === 0 ? 'shortest' : 'via-'+route.node));
-    });
-    if (!plan.routes.length) select.add(new Option('Korteste samlede rute','shortest'));
-    
-    select.value = [...select.options].some(option => option.value === previous) ? previous : 'shortest';
-    const status = el('passageStatus');
-    status.textContent = plan.routes.length === 1 ? 'Fant ingen annen farled innenfor omveisgrensen.' : '';
-    status.hidden = !status.textContent;
-}
-
-function offshoreViaFairway(start,end,selection) {
-    const startsAtPort=endpointKinds('from') === 'port';
-    const plan=planHybrid(startsAtPort ? start : end,startsAtPort ? end : start);
-    const {port,offshore,coastal,atSea,routes} = plan;
-    if (selection === undefined) {
-        updatePassages(plan);
-        selection = el('passage').value;
-    }
-    const choice = selection === 'shortest' ? routes[0] : routes.find(route => 'via-'+route.node === selection);
-    if (!choice) return null;
-    const {node} = choice;
+function offshoreViaFairway(start,end) {
+    const startsAtPort = endpointKinds('from') === 'port';
+    const {port,offshore,coastal,atSea,entry} = planHybrid(startsAtPort ? start : end,startsAtPort ? end : start);
+    if (entry === undefined) return null;
+    const node = entry;
     const approach=terminalPath(atSea,node,offshore.position,4).map(leg => ({...leg,kind:4}));
     const path=[...approach,...reversePath(harborPath(port,coastal,node))];
     return startsAtPort ? reversePath(path) : path;
@@ -1616,9 +1504,6 @@ function renderOptions(which) {
     }
     choices.forEach(place => option(place.name,[place.project,place.detail,place.info,place.source].filter(Boolean).join(' · '),
         () => {
-            if (state[which] !== place) {
-                    resetPassage();
-            }
             setPlace(which,place);
             if (state.from && state.to) calculate();
         }));
@@ -1643,7 +1528,6 @@ for (const which of ['from','to']) {
     input.addEventListener('blur', () => closeOptions(which));
     input.addEventListener('input', () => {
         state[which] = null;
-        resetPassage();
         rigStatus();
         el(which+'Info').textContent = '';
         el(which+'Coord').hidden = true;
@@ -1694,7 +1578,6 @@ function setMode(mode, reversed) {
     }
     if (!reversed) {
         state.waypoints = [];
-        resetPassage();
         el('method').value = mode === 'coast' ? 'coastal' : mode === 'installation' ? 'auto' : 'hybrid';
         changeMethod();
     }
@@ -1711,21 +1594,14 @@ function setMode(mode, reversed) {
 }
 
 function automaticMethod(method) {
-    return ['auto','fairway','hybrid','coastal'].includes(method);
-}
-
-function resetPassage() {
-    el('passage').replaceChildren(new Option('Korteste samlede rute','shortest'));
-    el('passageStatus').hidden = true;
+    return ['auto','hybrid','coastal'].includes(method);
 }
 
 function changeMethod() {
-    el('fairwayHelp').hidden = !['fairway','hybrid','coastal'].includes(el('method').value);
+    el('fairwayHelp').hidden = !['hybrid','coastal'].includes(el('method').value);
     el('hybridHelp').hidden = el('method').value !== 'hybrid';
     el('floatingControl').hidden = state.mode !== 'installation' || el('method').value !== 'auto';
-    el('installationAlternatives').hidden = el('floatingControl').hidden;
     if (el('floatingControl').hidden && state.pick === 'floating') setPick(null);
-    el('passageControl').hidden = el('method').value !== 'hybrid';
     el('vesselLength').hidden = el('method').value === 'direct';
     const manual = el('method').value === 'manual';
     el('manual').hidden = !manual;
@@ -1734,7 +1610,6 @@ function changeMethod() {
 }
 for (const mode of Object.keys(routeModes)) el(mode).addEventListener('click',() => setMode(mode));
 el('method').addEventListener('change',changeMethod);
-el('passage').addEventListener('change',() => calculate());
 el('swap').addEventListener('click',() => {
     state.waypoints.reverse();
     setMode(routeModes[state.mode].reverse,[state.to,state.from]);
@@ -1769,7 +1644,6 @@ function useCoordinate(which, position) {
     const place = selected?.type === 'rig'
         ? {...selected, pos:position, source:'Egen koordinat', info:name, links, manualPosition:true}
         : {name, pos:position, source:'Egen koordinat', links};
-    resetPassage();
     setPlace(which,place);
     if (links.length && state.from && state.to && el('method').value !== 'manual') calculate();
     if (!links.length && automaticMethod(el('method').value)) calculate();
@@ -1864,7 +1738,6 @@ map.on('click', event => {
 function updateTime() {
     if (!state.result) return;
     const speed = parseDecimal(el('speed').value);
-    el('routeComparison').hidden = true;
     const minutes = Math.round(state.result.distance / speed * 60);
     if (!(speed > 0) || !Number.isFinite(minutes) || !Number.isSafeInteger(minutes)) {
         error('Oppgi en fart over grunn større enn 0 knop.');
@@ -1878,16 +1751,6 @@ function updateTime() {
     el('duration').textContent = days ? fmt(days)+' d '+hours+' t '+mins+' min'
         : hours ? hours+' t '+mins+' min' : minutes ? mins+' min' : state.result.distance > 0 ? '< 1 min' : '0 min';
     el('knots').textContent = 'Ved ' + fmt(speed,4) + ' knop';
-    const comparison = el('routeComparison');
-    const baseline = state.result.baseline;
-    comparison.hidden = baseline === null;
-    if (baseline !== null) {
-        const extra = state.result.distance - baseline;
-        const extraMinutes = Math.round(extra / speed * 60);
-        comparison.textContent = extra > .05
-            ? '+' + fmt(extra,1) + ' nm og ' + fmt(extraMinutes) + ' min sammenlignet med korteste rute'
-            : 'Korteste rute i nettet: ' + fmt(baseline,1) + ' nm';
-    }
     error();
 }
 
@@ -1911,19 +1774,11 @@ function calculate(fit = true) {
         error('Oppgi fartøyets lengde over alt i meter, fra 80 til 120.');
         return;
     }
-    const passageMethod = method === 'hybrid';
-    let passage = passageMethod ? el('passage').value : 'shortest';
-    const useInstallationAlternatives = state.mode === 'installation' && method === 'auto' &&
-        installationAlternatives?.key === installationKey(from,to);
-    el('installationRoute').hidden = !useInstallationAlternatives || installationAlternatives.routes.length <= 1;
-    if (!useInstallationAlternatives) el('installationAlternativesStatus').textContent = '';
     const route = method === 'hybrid' ? offshoreViaFairway : method === 'coastal' ? fairwayBetweenPorts : suggestedRoute;
     let segments;
     if (automaticMethod(method)) {
         segments = nauticalDistance(from.pos,to.pos) < 1e-8 ? []
-            : useInstallationAlternatives ? installationAlternatives.routes[Number(el('installationRoute').value)]
-            : route(from,to,passageMethod ? undefined : method === 'fairway');
-        if (passageMethod) passage = el('passage').value;
+            : route(from,to);
         if (!segments) {
             const unlinked = [from,to].filter(place => !place.links.length).map(place => place.name);
             const location = unlinked.length ? ' for ' + unlinked.join(' og ') : '';
@@ -1931,8 +1786,6 @@ function calculate(fit = true) {
             const biled = [from,to].find(place => place.coverage?.accessBiled);
             error(biled && ['hybrid','coastal'].includes(method)
                 ? biled.name + ' har registrert adkomst via biled ' + biled.coverage.accessBiled + '. Fant ingen sammenhengende rute langs hovedled.'
-                : passage !== 'shortest'
-                ? 'Fant ingen sammenhengende rute med dette alternativet. Prøv en annen farled eller velg et punkt på kartet.'
                 : state.mode === 'installation'
                     ? 'Fant ingen sjørute med 500 m klaring i rutenettet. Du kan fortsatt måle direkte avstand.'
                     : missing + location + ' i datagrunnlaget.');
@@ -1949,14 +1802,9 @@ function calculate(fit = true) {
     }
     const distance = nauticalDistance(from.pos,to.pos) < 1e-8 && method !== 'manual' ? 0
         : segments.reduce((sum, leg) => sum + nauticalDistance(leg.from, leg.to),0);
-    const baseline = useInstallationAlternatives && Number(el('installationRoute').value) > 0
-        ? installationAlternatives.routes[0] : passage !== 'shortest' && distance ? route(from,to,'shortest') : null;
-    state.result = {distance,baseline:baseline ? routeDistance(baseline) : null};
-    el('resultHead').textContent = useInstallationAlternatives && Number(el('installationRoute').value) > 0
-        ? 'Alternativ sjørute' : {auto:'Korteste sjørute i nettet',fairway:'Rute med farled prioritert',coastal:'Rute via hovedled',hybrid:'Havstrekk og hovedled',manual:'Rute via egne veipunkter',direct:'Direkte avstand'}[method];
-    const passageName = passage.startsWith('via-')
-        ? lastHybridPlan?.routes.find(route => 'via-'+route.node === passage)?.name || 'Alternativ farled' : '';
-    el('routeTitle').textContent = from.name + ' → ' + to.name + (passageName ? ' · ' + passageName : '');
+    state.result = {distance};
+    el('resultHead').textContent = {auto:'Korteste sjørute i nettet',coastal:'Rute via hovedled',hybrid:'Havstrekk og hovedled',manual:'Rute via egne veipunkter',direct:'Direkte avstand'}[method];
+    el('routeTitle').textContent = from.name + ' → ' + to.name;
     el('nm').textContent = fmt(distance,1) + ' nm';
     el('km').textContent = fmt(distance * 1.852,1) + ' km';
     const fairway = segments.filter(leg => leg.kind === 0 || leg.kind === 5).reduce((sum,leg) => sum+nauticalDistance(leg.from,leg.to),0);
@@ -1966,7 +1814,7 @@ function calculate(fit = true) {
         .map(place => place.name + ' (' + fmt(place.coverage.offset) + ' m fra registrert posisjon)') : [];
     el('resultNote').textContent = automaticMethod(method)
         ? fmt(distance ? fairway : 0,1) + ' nm i hovedled · ' + (offshore ? fmt(offshore,1) + ' nm havstrekk · ' : '') + fmt(Math.max(0,distance-fairway-offshore),1) +
-            ' nm beregnede forbindelser.' + (method === 'fairway' && distance && !fairway ? ' Denne ruten inneholder ingen registrert farled.' : '') + (local ? ' Av disse er ' + fmt(local,1) + ' nm lokal forbindelse.' : '') +
+            ' nm beregnede forbindelser.' + (local ? ' Av disse er ' + fmt(local,1) + ' nm lokal forbindelse.' : '') +
             (offsets.length ? ' Målt fra eller til innseilingspunktet ved ' + offsets.join(' og ') + '.' : '')
         : method === 'manual' ? 'Strekningene mellom veipunktene kontrolleres ikke mot land eller grunner.'
         : 'Luftlinje mellom koordinatene. Linjen kan krysse land og installasjonssoner.';
@@ -1978,8 +1826,6 @@ function calculate(fit = true) {
 el('planner').addEventListener('submit',event => {event.preventDefault();setPick(null);calculate();});
 el('speed').addEventListener('input',updateTime);
 el('shipLength').addEventListener('change',() => calculate(false));
-el('findInstallationAlternatives').addEventListener('click',findInstallationAlternatives);
-el('installationRoute').addEventListener('change',() => calculate());
 el('download').hidden = location.protocol === 'file:';
 el('sourceLink').addEventListener('click',() => {el('kilder').open = true;});
 el('counts').textContent = fmt(places.filter(place => place.type === 'port').length) + ' havne- og kaipunkter, ' +

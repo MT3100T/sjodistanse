@@ -699,7 +699,7 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <div><label for="method">Rutemetode</label><select id="method"><option value="auto">Korteste sjørute</option><option value="coastal">Via farled</option><option value="hybrid">Havstrekk + farled</option><option value="fairway">Prioriter farled</option><option value="manual">Egne veipunkter</option><option value="direct">Direkte avstand</option></select></div>
 </div>
 <p id="fairwayHelp" class="note" hidden>Farledsrutene følger Kystverkets hoved- og bileder der nettet henger sammen. Beregningen sjekker ikke dybde, brohøyde, bredde eller restriksjoner for fartøyet.</p>
-<p id="hybridHelp" class="note" hidden>Korteste havstrekk til eller fra en farled som har forbindelse med havna.</p>
+<p id="hybridHelp" class="note" hidden>Korteste samlede rute via farled og videre over åpent hav.</p>
 <div id="manual" hidden><div class="toolrow"><button id="addMap" class="secondary" type="button">Legg til på kartet</button><button id="addCoords" class="secondary" type="button">Tast koordinater</button></div><ol class="waylist" id="waypoints"></ol><div id="wayCoord" class="coord" hidden></div></div>
 <button class="submit" type="submit">Beregn distanse og tid</button>
 <p id="error" class="error" role="alert" hidden></p>
@@ -718,7 +718,7 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 </div>
 <details class="sources" id="kilder"><summary>Datakilder, dekning og beregningsmetode</summary>
 <p id="counts"></p><p>Flyterigglisten kommer fra Sokkeldirektoratet. Når AIS er tilkoblet, oppdateres kartposisjonene hvert minutt for rigger som gjenkjennes ved navn i BarentsWatch. Tidspunktet for siste mottatte posisjon vises ved valgt rigg. Den nedlastede filen bruker de innebygde kart- og rutedataene.</p>
-<p>Automatiske ruter bruker hoved- og bileder sammen med beregnede forbindelser i et forenklet kystkart. Havn til havn bruker farled med begrensede lokale forbindelser. Havn til installasjon og omvendt kombinerer korteste havstrekk til en tilkoblet farled med seilas i farleden. Mellom installasjoner brukes korteste sjørute i modellen. «Prioriter farled» vekter nautiske mil utenfor registrert farled fire ganger så høyt i rutesøket. Distanse og seilingstid beregnes ut fra den faktiske lengden på den valgte ruten. Lokale forbindelser følger vannet slik det er tegnet i kystgrunnlaget. Der en registrert posisjon ligger på land i kartgrunnlaget, kan den nye beregningen starte eller slutte ved et nærliggende innseilingspunkt. Avstanden til registrert posisjon vises separat. Enkelte eldre kaiforbindelser kan krysse den forenklede kystlinjen. Kaier ved innsjøer eller vannveier uten dokumentert forbindelse til rutenettet kan mangle automatisk sjørute. Direkte avstand kan gå over land.</p>
+<p>Automatiske ruter bruker hoved- og bileder sammen med beregnede forbindelser i et forenklet kystkart. Havn til havn bruker farled med begrensede lokale forbindelser. Havn til installasjon og omvendt velger overgangen som gir kortest samlet seilas gjennom farleden og over havet. Mellom installasjoner brukes korteste sjørute i modellen. «Prioriter farled» vekter nautiske mil utenfor registrert farled fire ganger så høyt i rutesøket. Distanse og seilingstid beregnes ut fra den faktiske lengden på den valgte ruten. Lokale forbindelser følger vannet slik det er tegnet i kystgrunnlaget. Der en registrert posisjon ligger på land i kartgrunnlaget, kan den nye beregningen starte eller slutte ved et nærliggende innseilingspunkt. Avstanden til registrert posisjon vises separat. Enkelte eldre kaiforbindelser kan krysse den forenklede kystlinjen. Kaier ved innsjøer eller vannveier uten dokumentert forbindelse til rutenettet kan mangle automatisk sjørute. Direkte avstand kan gå over land.</p>
 <p>Automatiske ruter bruker en planleggingsavstand på 500 m til registrerte faste overflateinstallasjoner. Tilkoblingen til valgt installasjon kan gå inn i denne avstanden ved endepunktet. Avstanden representerer ingen juridisk sikkerhetssone.</p>
 <p>Distansen er summen av storsirkelavstandene mellom rutepunktene. Tiden er distansen delt på oppgitt fart over grunn. Planleggingsestimatet tar ikke hensyn til dybde, vær, restriksjoner, sikkerhetssoner eller fartøyets krav. For offshore ender målingen ved installasjonens registrerte koordinat. Bruk oppdaterte offisielle sjøkart og godkjent seilingsplan ved navigasjon.</p>
 <div class="site-links"><a href="https://kartkatalog.geonorge.no/Metadata/uuid/8ff1538a-a93c-4391-8d6f-e57fca705466" target="_blank" rel="noopener">Kystverket · farleder</a><a href="https://services.kystverket.no/wfs.ashx?service=WFS&amp;request=GetCapabilities" target="_blank" rel="noopener">Kystverket · ISPS-havneanlegg</a><a href="https://api.kartverket.no/stedsnavn/v1/" target="_blank" rel="noopener">Kartverket · stedsnavn</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/fixed" target="_blank" rel="noopener">Sokkeldirektoratet · faste innretninger</a><a href="https://osmdata.openstreetmap.de/data/land-polygons.html" target="_blank" rel="noopener">© OpenStreetMap-bidragsytere · kystlinje</a><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap · lokale vannflater fra OpenStreetMap</a><a href="https://factpages.sodir.no/nb-no/facility/tableview/moveable" target="_blank" rel="noopener">Sokkeldirektoratet · flyttbare innretninger</a><a href="https://nais.kystverket.no/" target="_blank" rel="noopener">Kystverket · åpen AIS-visning (NAIS)</a><a href="https://developer.barentswatch.no/docs/AIS/live-ais-api" target="_blank" rel="noopener">BarentsWatch · AIS</a><a href="https://akerbp.com/en/project/yggdrasil/" target="_blank" rel="noopener">Aker BP · Yggdrasil</a><a href="https://routeinfo.no/" target="_blank" rel="noopener">Kystverket · Routeinfo</a></div>
@@ -1062,10 +1062,10 @@ function harborAccess(place) {
     return {...terminal,search,entries};
 }
 
-function harborNetwork(harbor) {
+function harborNetwork(harbor, connectionWeight = 4) {
     return networkSearch(harbor.entries,node => adjacency[node].filter(([to,distance,kind]) =>
         kind === 0 || (kind === 1 && fairwayNodes.has(to) && distance <= .8))
-        .map(([to,distance,kind]) => [to,kind === 0 ? distance : 4*distance,kind]));
+        .map(([to,distance,kind]) => [to,kind === 0 ? distance : connectionWeight*distance,kind]));
 }
 
 function harborPath(harbor, search, entry) {
@@ -1086,13 +1086,25 @@ function offshoreViaFairway(start,end) {
     const startsAtPort=endpointKinds('from') === 'port';
     const port=harborAccess(startsAtPort ? start : end);
     const offshore=terminalLinks(startsAtPort ? end : start);
-    const coastal=harborNetwork(port);
+    const coastal=harborNetwork(port,1);
+    let entry = -1;
+    let shortest = Infinity;
     const atSea=networkSearch(offshore.links,node => adjacency[node].filter(([, ,kind]) => kind !== 0),
-        node => Boolean(coastal.usesFairway[node]));
-    if (atSea.reached === -1) return null;
-    const approach=terminalPath(atSea,atSea.reached,offshore.position,4)
+        (node, seaDistance) => {
+            if (seaDistance >= shortest) return true;
+            if (coastal.usesFairway[node]) {
+                const total = seaDistance + coastal.costs[node];
+                if (total < shortest) {
+                    entry = node;
+                    shortest = total;
+                }
+            }
+            return false;
+        });
+    if (entry === -1) return null;
+    const approach=terminalPath(atSea,entry,offshore.position,4)
         .map(leg => ({...leg,kind:4}));
-    const path=[...approach,...reversePath(harborPath(port,coastal,atSea.reached))];
+    const path=[...approach,...reversePath(harborPath(port,coastal,entry))];
     return startsAtPort ? reversePath(path) : path;
 }
 

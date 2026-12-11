@@ -718,6 +718,7 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <div id="results" class="result" aria-live="polite" hidden>
 <h2 id="resultHead">Distanse og seilingstid</h2><p id="routeTitle" class="route-title"></p>
 <div class="metrics"><div class="metric"><small>Distanse</small><strong id="nm"></strong><span id="km"></span></div><div class="metric"><small>Estimert tid</small><strong id="duration"></strong><span id="knots"></span></div></div>
+<p class="note" id="routeComparison" hidden></p>
 <p class="note" id="resultNote"></p>
 </div>
 </section>
@@ -1080,10 +1081,9 @@ const namedPassages = {
 };
 const routeDistance = legs => legs.reduce((sum,leg) => sum+nauticalDistance(leg.from,leg.to),0);
 
-function harborNetwork(harbor, connectionWeight = 4, excluded = new Set()) {
-    return networkSearch(harbor.entries.filter(([node]) => !excluded.has(node)),
-        node => adjacency[node].filter(([to,distance,kind]) => !excluded.has(to) &&
-            (kind === 0 || (kind === 1 && fairwayNodes.has(to) && distance <= .8)))
+function harborNetwork(harbor, connectionWeight = 4) {
+    return networkSearch(harbor.entries,node => adjacency[node].filter(([to,distance,kind]) =>
+        kind === 0 || (kind === 1 && fairwayNodes.has(to) && distance <= .8))
         .map(([to,distance,kind]) => [to,kind === 0 ? distance : connectionWeight*distance,kind]));
 }
 
@@ -1107,61 +1107,25 @@ function closestPassage(passage, first, second, accepted = () => true) {
 
 function fairwayBetweenPorts(start,end) {
     const origin=harborAccess(start), destination=harborAccess(end);
-    const selection = el('passage').value;
-    const point = selectedPassage();
-    if (point) {
-        const first = harborNetwork(origin,1), second = harborNetwork(destination,1);
-        const node = closestPassage(point,first,second, candidate => {
-            if (!first.usesFairway[candidate] && !second.usesFairway[candidate]) return false;
-            const previous = new Set(first.path(candidate).legs.map(leg => leg.from));
-            return !second.path(candidate).legs.some(leg => previous.has(leg.from));
-        });
-        return node === -1 ? null
-            : [...harborPath(origin,first,node),...reversePath(harborPath(destination,second,node))];
-    }
-
-    function across(excluded) {
-        const search = harborNetwork(origin,4,excluded);
-        const entry = chooseArrival(search,destination.entries,true);
-        return entry === -1 ? null : [...harborPath(origin,search,entry),
-            ...reversePath(terminalPath(destination.search,entry,destination.position))];
-    }
-
-    const usual = across();
-    if (!usual || selection !== 'alternative') return usual;
-    const inFairway = usual.filter(leg => leg.kind === 0);
-    const total = routeDistance(inFairway);
-    if (total < 8) return null;
-    const targets = [.25,.5,.75].map(fraction => total*fraction);
-    let distance = 0, shortest = Infinity, best = null;
-    for (const leg of inFairway) {
-        distance += nauticalDistance(leg.from,leg.to);
-        if (!targets.length || distance < targets[0]) continue;
-        targets.shift();
-        const blocked = new Set([...fairwayNodes].filter(node => nauticalDistance(data.nodes[node],leg.to) < 3));
-        const route = across(blocked);
-        if (route && routeDistance(route) < shortest) {
-            shortest = routeDistance(route);
-            best = route;
-        }
-    }
-    return best;
+    const coastal=harborNetwork(origin);
+    const entry=chooseArrival(coastal,destination.entries,true);
+    if (entry === -1) return null;
+    return [...harborPath(origin,coastal,entry),
+        ...reversePath(terminalPath(destination.search,entry,destination.position))];
 }
 
-function selectedPassage() {
-    const selection = el('passage').value;
+function selectedPassage(selection) {
     return selection === 'map' ? state.passagePoint : namedPassages[selection]?.position;
 }
 
-function offshoreViaFairway(start,end) {
+function offshoreViaFairway(start,end,selection = el('passage').value) {
     const startsAtPort=endpointKinds('from') === 'port';
     const port=harborAccess(startsAtPort ? start : end);
     const offshore=terminalLinks(startsAtPort ? end : start);
     const coastal=harborNetwork(port,1);
     const atSea=networkSearch(offshore.links,node => adjacency[node].filter(([, ,kind]) => kind !== 0));
     const eligible = node => Boolean(coastal.usesFairway[node]);
-    const selection = el('passage').value;
-    const base = closestPassage(selectedPassage(),coastal,atSea,eligible);
+    const base = closestPassage(selectedPassage(selection),coastal,atSea,eligible);
     if (base === -1) return null;
     const entry = selection === 'alternative'
         ? closestPassage(null,coastal,atSea,node => eligible(node) && nauticalDistance(data.nodes[base],data.nodes[node]) >= 10)
@@ -1475,7 +1439,7 @@ function automaticMethod(method) {
 function changeMethod() {
     el('fairwayHelp').hidden = !['fairway','hybrid','coastal'].includes(el('method').value);
     el('hybridHelp').hidden = el('method').value !== 'hybrid';
-    el('passageControl').hidden = !['hybrid','coastal'].includes(el('method').value);
+    el('passageControl').hidden = el('method').value !== 'hybrid';
     if (el('passageControl').hidden && state.pick === 'passage') setPick(null);
     const manual = el('method').value === 'manual';
     el('manual').hidden = !manual;
@@ -1605,6 +1569,7 @@ map.on('click', event => {
 function updateTime() {
     if (!state.result) return;
     const speed = parseDecimal(el('speed').value);
+    el('routeComparison').hidden = true;
     const minutes = Math.round(state.result.distance / speed * 60);
     if (!(speed > 0) || !Number.isFinite(minutes) || !Number.isSafeInteger(minutes)) {
         error('Oppgi en fart over grunn større enn 0 knop.');
@@ -1618,6 +1583,16 @@ function updateTime() {
     el('duration').textContent = days ? fmt(days)+' d '+hours+' t '+mins+' min'
         : hours ? hours+' t '+mins+' min' : minutes ? mins+' min' : state.result.distance > 0 ? '< 1 min' : '0 min';
     el('knots').textContent = 'Ved ' + fmt(speed,4) + ' knop';
+    const comparison = el('routeComparison');
+    const baseline = state.result.baseline;
+    comparison.hidden = baseline === null;
+    if (baseline !== null) {
+        const extra = state.result.distance - baseline;
+        const extraMinutes = Math.round(extra / speed * 60);
+        comparison.textContent = extra > .05
+            ? '+' + fmt(extra,1) + ' nm og ' + fmt(extraMinutes) + ' min sammenlignet med korteste rute'
+            : 'Korteste rute i nettet: ' + fmt(baseline,1) + ' nm';
+    }
     error();
 }
 
@@ -1637,17 +1612,17 @@ function calculate(fit = true) {
         return;
     }
     const method = el('method').value;
-    const passageMethod = ['hybrid','coastal'].includes(method);
+    const passageMethod = method === 'hybrid';
     const passage = passageMethod ? el('passage').value : 'shortest';
     if (passage === 'map' && !state.passagePoint) {
         setPick('passage');
         error('Velg et punkt nær farleden på kartet.');
         return;
     }
+    const route = method === 'hybrid' ? offshoreViaFairway : method === 'coastal' ? fairwayBetweenPorts : suggestedRoute;
     let segments;
     if (automaticMethod(method)) {
-        const route = method === 'hybrid' ? offshoreViaFairway : method === 'coastal' ? fairwayBetweenPorts : suggestedRoute;
-        segments = nauticalDistance(from.pos,to.pos) < 1e-8 ? [] : route(from,to,method === 'fairway');
+        segments = nauticalDistance(from.pos,to.pos) < 1e-8 ? [] : route(from,to,passageMethod ? passage : method === 'fairway');
         if (!segments) {
             const unlinked = [from,to].filter(place => !place.links.length).map(place => place.name);
             const location = unlinked.length ? ' for ' + unlinked.join(' og ') : '';
@@ -1668,7 +1643,8 @@ function calculate(fit = true) {
     }
     const distance = nauticalDistance(from.pos,to.pos) < 1e-8 && method !== 'manual' ? 0
         : segments.reduce((sum, leg) => sum + nauticalDistance(leg.from, leg.to),0);
-    state.result = {distance};
+    const baseline = passage !== 'shortest' && distance ? route(from,to,'shortest') : null;
+    state.result = {distance,baseline:baseline ? routeDistance(baseline) : null};
     el('resultHead').textContent = {auto:'Korteste sjørute i nettet',fairway:'Rute med farled prioritert',coastal:'Rute via farled',hybrid:'Havstrekk og farled',manual:'Rute via egne veipunkter',direct:'Direkte avstand'}[method];
     const passageName = namedPassages[passage]?.name || ({alternative:'Alternativ farled',map:'Valgt farledspunkt'})[passage];
     el('routeTitle').textContent = from.name + ' → ' + to.name + (passageName ? ' · ' + passageName : '');

@@ -701,7 +701,7 @@ main{max-width:1500px;margin:auto;padding:clamp(20px,3vw,41px) clamp(15px,4vw,58
 <p id="fairwayHelp" class="note" hidden>Seilas langs kysten følger Kystverkets hovedleder, med biled eller lokal forbindelse ved havna der det trengs. Beregningen sjekker ikke dybde, brohøyde, bredde eller restriksjoner for fartøyet.</p>
 <p id="shelteredHelp" class="note" hidden>Prioriterer farleder med land i nærheten og mindre åpent farvann. Skjerming beregnes fra kystlinjen. Vær og vind vurderes separat. Bruk «Via hovedled» eller «Hovedled og biled» for korteste distanse.</p>
 <p id="biledHelp" class="note" hidden>Appen finner korteste rute i nettet av hovedleder og bileder. Kartet viser ledtypene med hver sin farge. Beregningen sjekker ikke dybde, brohøyde, bredde eller restriksjoner for fartøyet.</p>
-<p id="hybridHelp" class="note" hidden>Rett havstrekk mellom offshorepunktet og hovedleden. Hovedled og lokal havneadkomst brukes videre. Beregningen er et avstandsestimat.</p>
+<p id="hybridHelp" class="note" hidden>Rett havstrekk mellom offshorepunktet og en innseiling i hovedleden. Hovedled og lokal havneadkomst brukes videre. Beregningen er et avstandsestimat.</p>
 
 <details id="floatingControl" class="coord" hidden>
 <summary>Flytende installasjoner på kartet</summary>
@@ -1197,9 +1197,21 @@ function crossesShore(start,end,distance) {
     return false;
 }
 
+// Offer transitions on exposed parts of the official main fairways.
+const offshoreEntranceNames = new Map();
+for (const node of fairwayNodes) {
+    const main = adjacency[node].filter(([, ,kind,edge]) => kind === 0 && coastalExposure.has(edge));
+    if (!main.length) continue;
+    const exposure = main.reduce((sum,[,,,edge]) => sum+coastalExposure.get(edge),0)/main.length;
+    if (exposure < 74) continue;
+    const [neighbor] = main.reduce((best,edge) => coastalExposure.get(edge[3]) > coastalExposure.get(best[3]) ? edge : best);
+    const name = fairwayEdgeNames.get(edgeKey(node,neighbor));
+    if (name) offshoreEntranceNames.set(node,name);
+}
+
 function straightSeaExit(search, position) {
     if (offshorePointOnLand(position)) return undefined;
-    const candidates = [...fairwayNodes].filter(node => Number.isFinite(search.costs[node]))
+    const candidates = [...offshoreEntranceNames.keys()].filter(node => Number.isFinite(search.costs[node]))
         .map(node => {
             const seaDistance = nauticalDistance(position,data.nodes[node]);
             return {node,seaDistance,total:search.costs[node]+seaDistance};
@@ -1431,9 +1443,12 @@ function draw(segments = [], fit = false) {
             marker({pos:obstacle.pos,name:'Markert flytende installasjon'},String(index+1),'way'));
     }
     if (el('method').value === 'hybrid') {
-        const change = segments.findIndex((leg,index) => index > 0 &&
-            (leg.kind === 4) !== (segments[index-1].kind === 4));
-        if (change > 0) marker({pos:segments[change].from,name:'Overgang mellom farled og havstrekk'},'F','way');
+        const sea = segments.find(leg => leg.kind === 4);
+        if (sea) {
+            const position = endpointKinds('from') === 'port' ? sea.from : sea.to;
+            const name = offshoreEntranceNames.get(nodeForPosition.get(position));
+            marker({pos:position,name:'Innseiling · '+name},'F','way');
+        }
     }
     if (fit && positions.length) map.fitBounds(positions, {padding:[35,35], maxZoom:11, animate:false});
     showFairwayNames(segments);
@@ -1882,7 +1897,7 @@ function calculate(fit = true) {
                 ? 'Fant ingen sammenhengende rute via valgt passasje.'
                 : names
                 ? 'Mangler kontrollert forbindelse til farleden ved ' + names + '.'
-                : method === 'hybrid' ? 'Fant ikke et rett havstrekk til en tilgjengelig hovedled.'
+                : method === 'hybrid' ? 'Fant ikke et rett havstrekk til en tilgjengelig innseiling i hovedleden.'
                 : 'Fant ingen sammenhengende rute i farledsnettet mellom ' + from.name + ' og ' + to.name + '.');
             draw([],true);
             return;
